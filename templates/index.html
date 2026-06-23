@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Viral Video Editor</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- ── Header ─────────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🎬</span>
+      <span>TikTok <strong>Viral Editor</strong></span>
+    </div>
+    <nav class="header-nav">
+      <button class="tab-btn active" data-tab="editor">Editor</button>
+      <button class="tab-btn" data-tab="optimizer">Viral Optimizer</button>
+      <button class="tab-btn" data-tab="publisher">Publisher</button>
+      <button class="tab-btn" data-tab="scheduler">Scheduler</button>
+    </nav>
+    <button class="btn btn-sm btn-outline" id="connectTikTokBtn">Connect TikTok</button>
+  </header>
+
+  <!-- ── Main App ───────────────────────────────────────────────────── -->
+  <main class="app-container">
+
+    <!-- ════════════════════════════════════════════════════════════════
+         TAB 1 — EDITOR
+    ════════════════════════════════════════════════════════════════ -->
+    <div class="tab-panel active" id="tab-editor">
+      <div class="editor-layout">
+
+        <!-- Left panel: controls -->
+        <aside class="panel controls-panel">
+          <h2 class="panel-title">Video Controls</h2>
+
+          <!-- Upload -->
+          <section class="control-section">
+            <h3>1. Upload Video</h3>
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="videoInput" accept="video/*" hidden />
+              <div class="upload-placeholder" id="uploadPlaceholder">
+                <span class="upload-icon">📂</span>
+                <p>Drop video here or click to browse</p>
+                <small>MP4, MOV, AVI, MKV, WEBM supported</small>
+              </div>
+            </div>
+          </section>
+
+          <!-- Trim -->
+          <section class="control-section" id="trimSection" style="display:none">
+            <h3>2. Trim</h3>
+            <div class="range-row">
+              <label>Start <span id="startVal">0s</span></label>
+              <input type="range" id="trimStart" min="0" max="100" value="0" step="0.1" />
+            </div>
+            <div class="range-row">
+              <label>End <span id="endVal">—</span></label>
+              <input type="range" id="trimEnd" min="0" max="100" value="100" step="0.1" />
+            </div>
+          </section>
+
+          <!-- Speed -->
+          <section class="control-section" id="speedSection" style="display:none">
+            <h3>3. Speed</h3>
+            <div class="range-row">
+              <label>Speed <span id="speedVal">1.0x</span></label>
+              <input type="range" id="speedRange" min="0.25" max="4" value="1" step="0.25" />
+            </div>
+            <div class="speed-presets">
+              <button class="chip" data-speed="0.5">0.5x</button>
+              <button class="chip" data-speed="1">1x</button>
+              <button class="chip" data-speed="1.5">1.5x</button>
+              <button class="chip" data-speed="2">2x</button>
+              <button class="chip" data-speed="3">3x</button>
+            </div>
+          </section>
+
+          <!-- Filter -->
+          <section class="control-section" id="filterSection" style="display:none">
+            <h3>4. Filter</h3>
+            <div class="filter-grid">
+              <button class="filter-btn active" data-filter="none">None</button>
+              <button class="filter-btn" data-filter="viral">Viral</button>
+              <button class="filter-btn" data-filter="cinematic">Cinematic</button>
+              <button class="filter-btn" data-filter="bright">Bright</button>
+              <button class="filter-btn" data-filter="warm">Warm</button>
+              <button class="filter-btn" data-filter="cool">Cool</button>
+              <button class="filter-btn" data-filter="vintage">Vintage</button>
+            </div>
+          </section>
+
+          <!-- Text Overlay -->
+          <section class="control-section" id="textSection" style="display:none">
+            <h3>5. Text Overlay</h3>
+            <input type="text" id="textInput" class="input-field" placeholder="Enter text..." />
+            <div class="row-2">
+              <select id="textPosition" class="input-field">
+                <option value="bottom">Bottom</option>
+                <option value="center">Center</option>
+                <option value="top">Top</option>
+              </select>
+              <select id="textColor" class="input-field">
+                <option value="white">White</option>
+                <option value="yellow">Yellow</option>
+                <option value="red">Red</option>
+                <option value="cyan">Cyan</option>
+              </select>
+            </div>
+            <div class="range-row">
+              <label>Font Size <span id="fontSizeVal">48px</span></label>
+              <input type="range" id="fontSize" min="24" max="96" value="48" />
+            </div>
+          </section>
+
+          <!-- Intro/Outro -->
+          <section class="control-section" id="introSection" style="display:none">
+            <h3>6. Intro / Outro</h3>
+            <input type="text" id="introText" class="input-field" placeholder="Intro text (first 2s)..." />
+            <input type="text" id="outroText" class="input-field" placeholder="Outro text (last 2s)..." style="margin-top:8px" />
+          </section>
+
+          <!-- Background Music -->
+          <section class="control-section" id="musicSection" style="display:none">
+            <h3>7. Background Music</h3>
+            <div class="upload-mini">
+              <input type="file" id="musicInput" accept="audio/*" hidden />
+              <button class="btn btn-sm btn-outline" onclick="document.getElementById('musicInput').click()">Upload Audio</button>
+              <span id="musicFileName" class="small-text">No file chosen</span>
+            </div>
+            <div class="range-row" style="margin-top:10px">
+              <label>Music Volume <span id="musicVolVal">30%</span></label>
+              <input type="range" id="musicVol" min="0" max="100" value="30" />
+            </div>
+          </section>
+
+          <!-- TikTok Resize -->
+          <section class="control-section" id="exportSection" style="display:none">
+            <h3>8. Export Settings</h3>
+            <label class="toggle-label">
+              <input type="checkbox" id="resizeForTiktok" checked />
+              Auto-resize to TikTok 9:16 (1080×1920)
+            </label>
+          </section>
+
+          <!-- Process button -->
+          <button class="btn btn-primary btn-full" id="processBtn" style="display:none;margin-top:16px">
+            Process Video
+          </button>
+        </aside>
+
+        <!-- Center: video preview -->
+        <div class="preview-panel">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="video-container" id="videoContainer">
+              <div class="video-placeholder" id="videoPlaceholder">
+                <span>📱</span>
+                <p>Upload a video to preview</p>
+              </div>
+              <video id="videoPreview" controls style="display:none"></video>
+            </div>
+            <div class="phone-bar">
+              <span id="previewDuration">—</span>
+              <span id="previewRes">—</span>
+            </div>
+          </div>
+
+          <!-- Viral score badge -->
+          <div class="viral-badge" id="viralBadge" style="display:none">
+            <div class="score-ring" id="scoreRing">
+              <svg viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="16" fill="none" stroke="#2a2a3e" stroke-width="3"/>
+                <circle id="scoreArc" cx="18" cy="18" r="16" fill="none" stroke="#ff2d55"
+                  stroke-width="3" stroke-dasharray="0 100" stroke-linecap="round"
+                  transform="rotate(-90 18 18)"/>
+              </svg>
+              <span id="scoreText">0</span>
+            </div>
+            <div>
+              <div class="score-label">Viral Score</div>
+              <div id="scoreVerdict" class="score-verdict">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right panel: output & tips -->
+        <aside class="panel output-panel">
+          <h2 class="panel-title">Output &amp; Insights</h2>
+
+          <div id="processingMsg" class="processing-msg" style="display:none">
+            <div class="spinner"></div>
+            <span>Processing your video...</span>
+          </div>
+
+          <div id="outputSection" style="display:none">
+            <video id="outputVideo" controls class="output-video"></video>
+            <div class="output-actions">
+              <a id="downloadBtn" class="btn btn-primary" download>Download MP4</a>
+              <button class="btn btn-outline" id="sendToPublishBtn">Send to Publisher</button>
+            </div>
+          </div>
+
+          <div id="tipsPanel">
+            <h3 class="tips-title">Viral Tips</h3>
+            <ul class="tips-list" id="tipsList">
+              <li class="tip tip-info">Upload a video to get personalized tips.</li>
+            </ul>
+          </div>
+
+          <div id="videoInfoPanel" style="display:none">
+            <h3 class="tips-title">Video Info</h3>
+            <div class="info-grid" id="infoGrid"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         TAB 2 — VIRAL OPTIMIZER
+    ════════════════════════════════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-optimizer">
+      <div class="optimizer-layout">
+
+        <!-- Hashtag Generator -->
+        <div class="opt-card">
+          <h2>Hashtag Generator</h2>
+          <p class="opt-desc">Generate the best hashtags to maximize discoverability.</p>
+          <div class="row-2">
+            <select id="hashCategory" class="input-field">
+              <option value="general">General</option>
+              <option value="lifestyle">Lifestyle</option>
+              <option value="fitness">Fitness</option>
+              <option value="food">Food</option>
+              <option value="comedy">Comedy</option>
+              <option value="fashion">Fashion</option>
+              <option value="beauty">Beauty</option>
+              <option value="dance">Dance</option>
+              <option value="education">Education</option>
+              <option value="motivation">Motivation</option>
+              <option value="pets">Pets</option>
+              <option value="travel">Travel</option>
+            </select>
+            <input type="number" id="hashCount" class="input-field" value="25" min="5" max="30" placeholder="Count" />
+          </div>
+          <input type="text" id="hashKeywords" class="input-field" placeholder="Custom keywords (comma separated)..." style="margin-top:8px" />
+          <button class="btn btn-primary" id="genHashBtn" style="margin-top:12px">Generate Hashtags</button>
+          <div class="hashtag-output" id="hashtagOutput"></div>
+          <button class="btn btn-sm btn-outline" id="copyHashBtn" style="display:none;margin-top:8px">Copy All</button>
+        </div>
+
+        <!-- Caption Generator -->
+        <div class="opt-card">
+          <h2>Caption Generator</h2>
+          <p class="opt-desc">AI-powered viral captions with hooks and CTAs.</p>
+          <input type="text" id="captionTopic" class="input-field" placeholder="What is your video about?" />
+          <label class="toggle-label" style="margin-top:10px">
+            <input type="checkbox" id="captionCTA" checked />
+            Include Call-to-Action
+          </label>
+          <button class="btn btn-primary" id="genCaptionBtn" style="margin-top:12px">Generate Caption</button>
+          <textarea id="captionOutput" class="caption-area" readonly placeholder="Your caption will appear here..."></textarea>
+          <button class="btn btn-sm btn-outline" id="copyCaptionBtn" style="display:none;margin-top:8px">Copy Caption</button>
+        </div>
+
+        <!-- Best Posting Times -->
+        <div class="opt-card">
+          <h2>Best Posting Times</h2>
+          <p class="opt-desc">Post at the right time to hit maximum viewers.</p>
+          <select id="tzSelect" class="input-field">
+            <option value="-8">PST (UTC-8)</option>
+            <option value="-7">MST (UTC-7)</option>
+            <option value="-6">CST (UTC-6)</option>
+            <option value="-5">EST (UTC-5)</option>
+            <option value="0">UTC</option>
+            <option value="1">CET (UTC+1)</option>
+            <option value="5">IST (UTC+5:30)</option>
+            <option value="8">CST China (UTC+8)</option>
+          </select>
+          <button class="btn btn-primary" id="scheduleBtn" style="margin-top:12px">Get Schedule</button>
+          <div class="schedule-output" id="scheduleOutput"></div>
+        </div>
+
+        <!-- Trending Sounds -->
+        <div class="opt-card">
+          <h2>Trending Sounds</h2>
+          <p class="opt-desc">Use these sounds to ride trending audio waves.</p>
+          <button class="btn btn-primary" id="soundsBtn">Load Trending Sounds</button>
+          <div class="sounds-output" id="soundsOutput"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         TAB 3 — PUBLISHER
+    ════════════════════════════════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-publisher">
+      <div class="publisher-layout">
+        <div class="pub-card">
+          <h2>Post to TikTok</h2>
+
+          <div class="token-section" id="tokenSection">
+            <p class="opt-desc">Connect your TikTok account to enable auto-posting.</p>
+            <div class="row-2">
+              <input type="text" id="accessTokenInput" class="input-field" placeholder="TikTok Access Token" />
+              <button class="btn btn-outline" id="saveTokenBtn">Save Token</button>
+            </div>
+            <p class="small-text">Or <button class="link-btn" id="oauthBtn">Authenticate with TikTok OAuth</button></p>
+          </div>
+
+          <div class="pub-form">
+            <div class="upload-zone small" id="pubUploadZone">
+              <input type="file" id="pubVideoInput" accept="video/*" hidden />
+              <div id="pubPlaceholder">
+                <span>📁</span>
+                <p>Upload or select processed video</p>
+              </div>
+            </div>
+            <span id="pubSelectedFile" class="small-text"></span>
+
+            <input type="text" id="pubTitle" class="input-field" placeholder="Video title..." style="margin-top:12px" />
+            <textarea id="pubCaption" class="input-field" rows="3" placeholder="Caption..." style="margin-top:8px"></textarea>
+            <input type="text" id="pubHashtags" class="input-field" placeholder="#fyp #viral #trending ..." style="margin-top:8px" />
+
+            <select id="pubPrivacy" class="input-field" style="margin-top:8px">
+              <option value="PUBLIC_TO_EVERYONE">Public</option>
+              <option value="MUTUAL_FOLLOW_FRIENDS">Friends</option>
+              <option value="SELF_ONLY">Only Me (Draft)</option>
+            </select>
+
+            <div class="pub-actions" style="margin-top:16px">
+              <button class="btn btn-primary" id="postNowBtn">Post Now</button>
+              <button class="btn btn-outline" id="scheduleNowBtn">Schedule for Later</button>
+            </div>
+
+            <div id="postResult" class="post-result" style="display:none"></div>
+          </div>
+
+          <!-- Schedule datetime picker (hidden by default) -->
+          <div id="schedulePicker" class="schedule-picker" style="display:none">
+            <h3>Pick a Date &amp; Time</h3>
+            <input type="datetime-local" id="scheduleDateTime" class="input-field" />
+            <button class="btn btn-primary" id="confirmScheduleBtn" style="margin-top:10px">Confirm Schedule</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         TAB 4 — SCHEDULER
+    ════════════════════════════════════════════════════════════════ -->
+    <div class="tab-panel" id="tab-scheduler">
+      <div class="scheduler-layout">
+        <div class="sched-header">
+          <h2>Scheduled Posts</h2>
+          <button class="btn btn-outline btn-sm" id="refreshScheduleBtn">Refresh</button>
+        </div>
+        <div id="scheduledList" class="scheduled-list">
+          <p class="empty-state">No scheduled posts yet. Use the Publisher tab to schedule posts.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── Toast notification ─────────────────────────────────────────────────── -->
+  <div id="toast" class="toast" style="display:none"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
