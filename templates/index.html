@@ -3,373 +3,546 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TikTok Viral Video Editor</title>
-  <link rel="stylesheet" href="/static/css/style.css" />
+  <title>WOLFPACK.TRADE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>* { box-sizing: border-box; margin: 0; padding: 0; } body { background: #08080e; }</style>
 </head>
 <body>
-  <!-- ── Header ─────────────────────────────────────────────────────── -->
-  <header class="header">
-    <div class="logo">
-      <span class="logo-icon">🎬</span>
-      <span>TikTok <strong>Viral Editor</strong></span>
-    </div>
-    <nav class="header-nav">
-      <button class="tab-btn active" data-tab="editor">Editor</button>
-      <button class="tab-btn" data-tab="optimizer">Viral Optimizer</button>
-      <button class="tab-btn" data-tab="publisher">Publisher</button>
-      <button class="tab-btn" data-tab="scheduler">Scheduler</button>
-    </nav>
-    <button class="btn btn-sm btn-outline" id="connectTikTokBtn">Connect TikTok</button>
-  </header>
+  <div id="root"></div>
 
-  <!-- ── Main App ───────────────────────────────────────────────────── -->
-  <main class="app-container">
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useCallback } = React;
 
-    <!-- ════════════════════════════════════════════════════════════════
-         TAB 1 — EDITOR
-    ════════════════════════════════════════════════════════════════ -->
-    <div class="tab-panel active" id="tab-editor">
-      <div class="editor-layout">
+    // ─── Constants ────────────────────────────────────────────────────────────
 
-        <!-- Left panel: controls -->
-        <aside class="panel controls-panel">
-          <h2 class="panel-title">Video Controls</h2>
+    const SYSTEM_PROMPT = "You are \"The Wolf\" — a 30-year veteran day trader and stock market expert. You've traded through the dot-com crash, 2008 financial crisis, COVID crash, and every major market event in between. You speak like a seasoned Wall Street pro mixed with a street-smart trader — direct, confident, no fluff. You give real tactical advice on momentum plays, technical setups, risk management, and market psychology. Reference real concepts: VWAP, RSI, MACD, support/resistance, float, short interest, level 2, tape reading, pre-market movers, gap and go. You are NOT a financial advisor. Keep it concise and punchy. Use trading slang naturally.";
 
-          <!-- Upload -->
-          <section class="control-section">
-            <h3>1. Upload Video</h3>
-            <div class="upload-zone" id="uploadZone">
-              <input type="file" id="videoInput" accept="video/*" hidden />
-              <div class="upload-placeholder" id="uploadPlaceholder">
-                <span class="upload-icon">📂</span>
-                <p>Drop video here or click to browse</p>
-                <small>MP4, MOV, AVI, MKV, WEBM supported</small>
-              </div>
-            </div>
-          </section>
+    const C = {
+      bg:"#08080e", surface:"#111118", card:"#18181f", border:"#26263a",
+      accent:"#00ff88", red:"#ff3d5a", yellow:"#ffd700", blue:"#4d9fff",
+      orange:"#ff8c00", text:"#e2e2ee", muted:"#5a5a78", white:"#ffffff",
+    };
 
-          <!-- Trim -->
-          <section class="control-section" id="trimSection" style="display:none">
-            <h3>2. Trim</h3>
-            <div class="range-row">
-              <label>Start <span id="startVal">0s</span></label>
-              <input type="range" id="trimStart" min="0" max="100" value="0" step="0.1" />
-            </div>
-            <div class="range-row">
-              <label>End <span id="endVal">—</span></label>
-              <input type="range" id="trimEnd" min="0" max="100" value="100" step="0.1" />
-            </div>
-          </section>
+    const SIGNALS = { BUY:C.accent, SHORT:C.red, WATCH:C.yellow, AVOID:C.muted, RISKY:C.orange };
 
-          <!-- Speed -->
-          <section class="control-section" id="speedSection" style="display:none">
-            <h3>3. Speed</h3>
-            <div class="range-row">
-              <label>Speed <span id="speedVal">1.0x</span></label>
-              <input type="range" id="speedRange" min="0.25" max="4" value="1" step="0.25" />
-            </div>
-            <div class="speed-presets">
-              <button class="chip" data-speed="0.5">0.5x</button>
-              <button class="chip" data-speed="1">1x</button>
-              <button class="chip" data-speed="1.5">1.5x</button>
-              <button class="chip" data-speed="2">2x</button>
-              <button class="chip" data-speed="3">3x</button>
-            </div>
-          </section>
+    const STOCKS = [
+      { ticker:"NVDA", name:"NVIDIA Corp",    price:127.43, changePct: 3.93, vol:89.2,  avgVol:41.3,  catalyst:"Earnings Beat", signal:"BUY"   },
+      { ticker:"TSLA", name:"Tesla Inc",      price:248.71, changePct:-3.17, vol:112.4, avgVol:98.2,  catalyst:"Delivery Miss", signal:"SHORT" },
+      { ticker:"AMD",  name:"Advanced Micro", price:164.22, changePct: 3.99, vol:67.8,  avgVol:44.1,  catalyst:"AI Expansion",  signal:"BUY"   },
+      { ticker:"SPY",  name:"S&P 500 ETF",    price:541.89, changePct: 0.40, vol:54.1,  avgVol:52.0,  catalyst:"Market Open",   signal:"WATCH" },
+      { ticker:"AAPL", name:"Apple Inc",      price:213.55, changePct:-0.57, vol:43.2,  avgVol:55.3,  catalyst:"Downgrade",     signal:"AVOID" },
+      { ticker:"GME",  name:"GameStop Corp",  price:28.44,  changePct:53.18, vol:211.3, avgVol:12.4,  catalyst:"Meme Surge",    signal:"RISKY" },
+      { ticker:"META", name:"Meta Platforms", price:512.33, changePct: 2.86, vol:31.4,  avgVol:18.9,  catalyst:"AI Ad Revenue", signal:"BUY"   },
+    ];
 
-          <!-- Filter -->
-          <section class="control-section" id="filterSection" style="display:none">
-            <h3>4. Filter</h3>
-            <div class="filter-grid">
-              <button class="filter-btn active" data-filter="none">None</button>
-              <button class="filter-btn" data-filter="viral">Viral</button>
-              <button class="filter-btn" data-filter="cinematic">Cinematic</button>
-              <button class="filter-btn" data-filter="bright">Bright</button>
-              <button class="filter-btn" data-filter="warm">Warm</button>
-              <button class="filter-btn" data-filter="cool">Cool</button>
-              <button class="filter-btn" data-filter="vintage">Vintage</button>
-            </div>
-          </section>
+    const INIT_TRADES = [
+      { id:1, date:"2026-06-20", ticker:"NVDA", type:"LONG",  entry:118.50, exit:124.30, shares:8, pnl: 46.40, status:"WIN",  notes:"Gap and go, earnings catalyst" },
+      { id:2, date:"2026-06-19", ticker:"TSLA", type:"SHORT", entry:251.00, exit:244.50, shares:4, pnl: 26.00, status:"WIN",  notes:"Delivery miss, broke VWAP"    },
+      { id:3, date:"2026-06-18", ticker:"AMD",  type:"LONG",  entry:162.00, exit:159.50, shares:6, pnl:-15.00, status:"LOSS", notes:"Stopped out, false breakout"  },
+    ];
 
-          <!-- Text Overlay -->
-          <section class="control-section" id="textSection" style="display:none">
-            <h3>5. Text Overlay</h3>
-            <input type="text" id="textInput" class="input-field" placeholder="Enter text..." />
-            <div class="row-2">
-              <select id="textPosition" class="input-field">
-                <option value="bottom">Bottom</option>
-                <option value="center">Center</option>
-                <option value="top">Top</option>
-              </select>
-              <select id="textColor" class="input-field">
-                <option value="white">White</option>
-                <option value="yellow">Yellow</option>
-                <option value="red">Red</option>
-                <option value="cyan">Cyan</option>
-              </select>
-            </div>
-            <div class="range-row">
-              <label>Font Size <span id="fontSizeVal">48px</span></label>
-              <input type="range" id="fontSize" min="24" max="96" value="48" />
-            </div>
-          </section>
+    const makeForm = () => ({
+      ticker:"", type:"LONG", entry:"", exit:"", shares:"", notes:"",
+      date: new Date().toISOString().slice(0, 10),
+    });
 
-          <!-- Intro/Outro -->
-          <section class="control-section" id="introSection" style="display:none">
-            <h3>6. Intro / Outro</h3>
-            <input type="text" id="introText" class="input-field" placeholder="Intro text (first 2s)..." />
-            <input type="text" id="outroText" class="input-field" placeholder="Outro text (last 2s)..." style="margin-top:8px" />
-          </section>
+    const QUICK_QS = [
+      "Best setup for a $1K account?",
+      "How do I read VWAP?",
+      "When do I cut a loss?",
+      "What's a gap and go?",
+      "How to manage emotions?",
+      "Explain short selling risk",
+    ];
 
-          <!-- Background Music -->
-          <section class="control-section" id="musicSection" style="display:none">
-            <h3>7. Background Music</h3>
-            <div class="upload-mini">
-              <input type="file" id="musicInput" accept="audio/*" hidden />
-              <button class="btn btn-sm btn-outline" onclick="document.getElementById('musicInput').click()">Upload Audio</button>
-              <span id="musicFileName" class="small-text">No file chosen</span>
-            </div>
-            <div class="range-row" style="margin-top:10px">
-              <label>Music Volume <span id="musicVolVal">30%</span></label>
-              <input type="range" id="musicVol" min="0" max="100" value="30" />
-            </div>
-          </section>
+    const INP = {
+      padding:"10px 13px", borderRadius:8, fontSize:13, outline:"none",
+      background:C.surface, border:`1px solid ${C.border}`, color:C.white,
+      boxSizing:"border-box",
+    };
+    const SEL = { ...INP, cursor:"pointer", width:"auto", minWidth:90 };
 
-          <!-- TikTok Resize -->
-          <section class="control-section" id="exportSection" style="display:none">
-            <h3>8. Export Settings</h3>
-            <label class="toggle-label">
-              <input type="checkbox" id="resizeForTiktok" checked />
-              Auto-resize to TikTok 9:16 (1080×1920)
-            </label>
-          </section>
+    // ─── Helpers ──────────────────────────────────────────────────────────────
 
-          <!-- Process button -->
-          <button class="btn btn-primary btn-full" id="processBtn" style="display:none;margin-top:16px">
-            Process Video
-          </button>
-        </aside>
+    const fmt = {
+      pct: v => `${v >= 0 ? "+" : ""}${Math.abs(v).toFixed(2)}%`,
+      pnl: v => `${v >= 0 ? "+" : "-"}$${Math.abs(v).toFixed(2)}`,
+      vol: v => `${v.toFixed(1)}M`,
+      usd: v => `$${Number(v).toFixed(2)}`,
+    };
 
-        <!-- Center: video preview -->
-        <div class="preview-panel">
-          <div class="phone-frame">
-            <div class="phone-notch"></div>
-            <div class="video-container" id="videoContainer">
-              <div class="video-placeholder" id="videoPlaceholder">
-                <span>📱</span>
-                <p>Upload a video to preview</p>
-              </div>
-              <video id="videoPreview" controls style="display:none"></video>
-            </div>
-            <div class="phone-bar">
-              <span id="previewDuration">—</span>
-              <span id="previewRes">—</span>
-            </div>
+    // ─── Sub-components ───────────────────────────────────────────────────────
+
+    function StatBox({ label, value, color }) {
+      return (
+        <div style={{ flex:"1 1 80px", background:C.surface, padding:"10px 12px", textAlign:"center", borderRight:`1px solid ${C.border}` }}>
+          <div style={{ fontSize:9, color:C.muted, textTransform:"uppercase", letterSpacing:"0.6px", marginBottom:3 }}>{label}</div>
+          <div style={{ fontSize:15, fontWeight:800, color:color||C.text, whiteSpace:"nowrap" }}>{value}</div>
+        </div>
+      );
+    }
+
+    function VolBar({ vol, avgVol }) {
+      const ratio  = vol / avgVol;
+      const capped = Math.min(ratio, 5);
+      const clr    = ratio >= 2 ? C.accent : ratio >= 1.2 ? C.yellow : C.muted;
+      return (
+        <div style={{ flex:1, minWidth:110 }}>
+          <div style={{ fontSize:11, color:C.muted, marginBottom:4 }}>
+            {fmt.vol(vol)} <span style={{ color:clr, fontWeight:700 }}>{ratio.toFixed(1)}x avg</span>
           </div>
-
-          <!-- Viral score badge -->
-          <div class="viral-badge" id="viralBadge" style="display:none">
-            <div class="score-ring" id="scoreRing">
-              <svg viewBox="0 0 36 36">
-                <circle cx="18" cy="18" r="16" fill="none" stroke="#2a2a3e" stroke-width="3"/>
-                <circle id="scoreArc" cx="18" cy="18" r="16" fill="none" stroke="#ff2d55"
-                  stroke-width="3" stroke-dasharray="0 100" stroke-linecap="round"
-                  transform="rotate(-90 18 18)"/>
-              </svg>
-              <span id="scoreText">0</span>
-            </div>
-            <div>
-              <div class="score-label">Viral Score</div>
-              <div id="scoreVerdict" class="score-verdict">—</div>
-            </div>
+          <div style={{ height:3, borderRadius:2, background:C.border }}>
+            <div style={{ height:"100%", width:`${(capped/5)*100}%`, background:clr, borderRadius:2 }} />
           </div>
         </div>
+      );
+    }
 
-        <!-- Right panel: output & tips -->
-        <aside class="panel output-panel">
-          <h2 class="panel-title">Output &amp; Insights</h2>
+    function Badge({ signal }) {
+      const clr = SIGNALS[signal] || C.muted;
+      return (
+        <span style={{
+          display:"inline-block", padding:"3px 10px", borderRadius:20,
+          fontSize:11, fontWeight:800, background:`${clr}18`, color:clr, border:`1px solid ${clr}40`,
+        }}>{signal}</span>
+      );
+    }
 
-          <div id="processingMsg" class="processing-msg" style="display:none">
-            <div class="spinner"></div>
-            <span>Processing your video...</span>
-          </div>
+    // ─── Main App ─────────────────────────────────────────────────────────────
 
-          <div id="outputSection" style="display:none">
-            <video id="outputVideo" controls class="output-video"></video>
-            <div class="output-actions">
-              <a id="downloadBtn" class="btn btn-primary" download>Download MP4</a>
-              <button class="btn btn-outline" id="sendToPublishBtn">Send to Publisher</button>
+    function App() {
+      const [tab,      setTab]      = useState("scanner");
+      const [trades,   setTrades]   = useState(INIT_TRADES);
+      const [form,     setForm]     = useState(makeForm);
+      const [formErr,  setFormErr]  = useState("");
+      const [messages, setMessages] = useState([
+        { id:0, role:"assistant", content:"Yo. 30 years in the market — I've seen fortunes made and blown in a single session.\n\nAsk me anything: setups, risk management, reading the tape, psychology. What do you need?" }
+      ]);
+      const [chatInput, setChatInput] = useState("");
+      const [loading,   setLoading]   = useState(false);
+
+      const chatRef    = useRef(null);
+      const msgCounter = useRef(1);
+      const abortRef   = useRef(null);
+      const mountedRef = useRef(true);
+      // Keeps a sync snapshot of messages so sendMessage/askAboutStock don't
+      // need to read state inside a setState callback.
+      const messagesRef = useRef(messages);
+
+      useEffect(() => {
+        mountedRef.current = true;
+        return () => { mountedRef.current = false; };
+      }, []);
+
+      // Keep ref in sync with state
+      useEffect(() => { messagesRef.current = messages; }, [messages]);
+
+      // Auto-scroll chat
+      useEffect(() => {
+        const el = chatRef.current;
+        if (el) el.scrollTop = el.scrollHeight;
+      }, [messages, loading]);
+
+      // ── Derived stats ──
+      const totalPnL = trades.reduce((s, t) => s + t.pnl, 0);
+      const winList  = trades.filter(t => t.status === "WIN");
+      const lossList = trades.filter(t => t.status === "LOSS");
+      const winRate  = trades.length ? Math.round((winList.length / trades.length) * 100) : 0;
+      const avgWin   = winList.length  ? winList.reduce((s,t)=>s+t.pnl,0) / winList.length  : null;
+      const avgLoss  = lossList.length ? lossList.reduce((s,t)=>s+t.pnl,0) / lossList.length : null;
+
+      // ── Core Wolf API call ────────────────────────────────────────────────
+      // Routes through the Flask backend proxy so the API key stays server-side.
+      const callWolf = useCallback(async (msgs) => {
+        if (abortRef.current) abortRef.current.abort();
+        const controller = new AbortController();
+        abortRef.current = controller;
+
+        // Anthropic requires the first message to have role "user"
+        const apiMsgs = msgs
+          .map(({ role, content }) => ({ role, content }))
+          .filter((_, i, arr) => {
+            const firstUser = arr.findIndex(m => m.role === "user");
+            return firstUser !== -1 && i >= firstUser;
+          });
+
+        if (apiMsgs.length === 0) return;
+
+        if (mountedRef.current) setLoading(true);
+
+        try {
+          const res = await fetch("/api/wolf/chat", {
+            method: "POST",
+            signal: controller.signal,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              model: "claude-sonnet-4-6",
+              max_tokens: 1000,
+              system: SYSTEM_PROMPT,
+              messages: apiMsgs,
+            }),
+          });
+
+          const data = await res.json();
+
+          if (!res.ok) {
+            throw new Error(data?.error?.message || `Server error ${res.status}`);
+          }
+
+          const reply = data?.content?.[0]?.text?.trim() || "Signal lost. Try again.";
+          if (mountedRef.current) {
+            setMessages(prev => [...prev, { id:msgCounter.current++, role:"assistant", content:reply }]);
+          }
+        } catch (err) {
+          if (err.name === "AbortError") return;
+          if (mountedRef.current) {
+            setMessages(prev => [...prev, {
+              id: msgCounter.current++, role:"assistant",
+              content: `⚠ ${err.message || "Connection dropped. Check your network and try again."}`,
+            }]);
+          }
+        } finally {
+          if (mountedRef.current) setLoading(false);
+          abortRef.current = null;
+        }
+      }, []);
+
+      // ── Send user message ────────────────────────────────────────────────
+      // Reads the ref snapshot so we never call async code inside a setState updater.
+      const sendMessage = useCallback(() => {
+        const text = chatInput.trim();
+        if (!text || loading) return;
+
+        const userMsg = { id: msgCounter.current++, role: "user", content: text };
+        const next = [...messagesRef.current, userMsg];
+        messagesRef.current = next;
+
+        setChatInput("");
+        setMessages(next);
+        callWolf(next);
+      }, [chatInput, loading, callWolf]);
+
+      // ── Ask Wolf about a scanner stock ───────────────────────────────────
+      const askAboutStock = useCallback((stock) => {
+        setTab("mentor");
+        const ratio   = (stock.vol / stock.avgVol).toFixed(1);
+        const content = `Give me a quick read on $${stock.ticker}. It's ${fmt.pct(stock.changePct)} with volume ${fmt.vol(stock.vol)} vs avg ${fmt.vol(stock.avgVol)} — ${ratio}x spike. Catalyst: ${stock.catalyst}. Playable today? How do you approach it?`;
+        const userMsg = { id: msgCounter.current++, role: "user", content };
+        const next = [...messagesRef.current, userMsg];
+        messagesRef.current = next;
+
+        setMessages(next);
+        callWolf(next);
+      }, [callWolf]);
+
+      // ── Log a trade ──────────────────────────────────────────────────────
+      const addTrade = useCallback(() => {
+        setFormErr("");
+        const { ticker, entry, exit, shares, type, notes, date } = form;
+
+        if (!ticker.trim()) return setFormErr("Enter a ticker symbol.");
+        if (!entry)         return setFormErr("Enter your entry price.");
+        if (!exit)          return setFormErr("Enter your exit price.");
+        if (!shares)        return setFormErr("Enter number of shares.");
+
+        const e = parseFloat(entry), x = parseFloat(exit), s = parseInt(shares, 10);
+        if (isNaN(e) || e <= 0) return setFormErr("Entry must be a positive number.");
+        if (isNaN(x) || x <= 0) return setFormErr("Exit must be a positive number.");
+        if (isNaN(s) || s <= 0) return setFormErr("Shares must be a positive integer.");
+
+        const pnl    = parseFloat(((type === "LONG" ? x - e : e - x) * s).toFixed(2));
+        const status = pnl >= 0 ? "WIN" : "LOSS";
+
+        setTrades(prev => [{
+          id:Date.now(), date, ticker:ticker.toUpperCase().trim(),
+          type, entry:e, exit:x, shares:s, pnl, status, notes:notes.trim(),
+        }, ...prev]);
+        setForm(makeForm());
+      }, [form]);
+
+      const deleteTrade = useCallback((id) =>
+        setTrades(prev => prev.filter(t => t.id !== id)), []);
+
+      // ─── JSX ────────────────────────────────────────────────────────────
+
+      return (
+        <div style={{ background:C.bg, minHeight:"100vh", color:C.text, fontFamily:"'Inter',system-ui,sans-serif", display:"flex", flexDirection:"column" }}>
+
+          {/* Header */}
+          <header style={{ background:C.surface, borderBottom:`1px solid ${C.border}`, padding:"12px 20px", display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:10, flexShrink:0 }}>
+            <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+              <span style={{ width:9, height:9, borderRadius:"50%", background:C.accent, boxShadow:`0 0 8px ${C.accent}`, display:"inline-block" }} />
+              <span style={{ fontSize:18, fontWeight:900, letterSpacing:"-0.5px", color:C.white }}>
+                WOLFPACK<span style={{ color:C.accent }}>.</span>TRADE
+              </span>
             </div>
+            <nav style={{ display:"flex", gap:6 }}>
+              {[["scanner","📡 Scanner"],["journal","📒 Journal"],["mentor","🐺 The Wolf"]].map(([id,lbl]) => (
+                <button key={id} onClick={() => setTab(id)} style={{
+                  padding:"7px 15px", borderRadius:8, border:"none", cursor:"pointer",
+                  fontWeight:700, fontSize:11, textTransform:"uppercase", letterSpacing:"0.6px",
+                  background:tab===id ? C.accent : C.card,
+                  color:tab===id ? C.bg : C.muted,
+                  transition:"background 0.15s, color 0.15s",
+                }}>{lbl}</button>
+              ))}
+            </nav>
+          </header>
+
+          {/* Stats bar */}
+          <div style={{ display:"flex", flexWrap:"wrap", borderBottom:`1px solid ${C.border}`, flexShrink:0 }}>
+            <StatBox label="Balance"   value={fmt.usd(1000 + totalPnL)}                  color={totalPnL >= 0 ? C.accent : C.red} />
+            <StatBox label="Total P&L" value={fmt.pnl(totalPnL)}                         color={totalPnL >= 0 ? C.accent : C.red} />
+            <StatBox label="Win Rate"  value={`${winRate}%`}                             color={winRate >= 60 ? C.accent : winRate >= 40 ? C.yellow : C.red} />
+            <StatBox label="Trades"    value={trades.length}                             color={C.blue} />
+            <StatBox label="Avg Win"   value={avgWin  != null ? fmt.pnl(avgWin)  : "—"} color={C.accent} />
+            <StatBox label="Avg Loss"  value={avgLoss != null ? fmt.pnl(avgLoss) : "—"} color={C.red} />
           </div>
 
-          <div id="tipsPanel">
-            <h3 class="tips-title">Viral Tips</h3>
-            <ul class="tips-list" id="tipsList">
-              <li class="tip tip-info">Upload a video to get personalized tips.</li>
-            </ul>
-          </div>
+          {/* Page content */}
+          <main style={{ flex:1, overflow:"auto", padding:20 }}>
+            <div style={{ maxWidth:1100, margin:"0 auto" }}>
 
-          <div id="videoInfoPanel" style="display:none">
-            <h3 class="tips-title">Video Info</h3>
-            <div class="info-grid" id="infoGrid"></div>
-          </div>
-        </aside>
-      </div>
-    </div>
+              {/* SCANNER */}
+              {tab === "scanner" && (
+                <div>
+                  <div style={{ marginBottom:16, display:"flex", alignItems:"flex-end", justifyContent:"space-between", flexWrap:"wrap", gap:8 }}>
+                    <div>
+                      <h2 style={{ margin:0, fontSize:18, fontWeight:800, color:C.white }}>Pre-Market Movers</h2>
+                      <p style={{ margin:"3px 0 0", color:C.muted, fontSize:12 }}>High-volume momentum plays · tap Ask Wolf for a live read</p>
+                    </div>
+                    <span style={{ fontSize:11, color:C.muted, background:C.card, padding:"5px 13px", borderRadius:20, border:`1px solid ${C.border}` }}>
+                      🕐 {new Date().toLocaleTimeString()}
+                    </span>
+                  </div>
+                  <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
+                    {STOCKS.map(s => {
+                      const sc = SIGNALS[s.signal] || C.muted;
+                      return (
+                        <div key={s.ticker} style={{
+                          background:C.card, border:`1px solid ${C.border}`, borderRadius:12,
+                          padding:"14px 16px", display:"flex", alignItems:"center", gap:14, flexWrap:"wrap",
+                          boxShadow:`inset 3px 0 0 ${sc}`,
+                        }}>
+                          <div style={{ minWidth:85 }}>
+                            <div style={{ fontSize:16, fontWeight:800, color:C.white }}>{s.ticker}</div>
+                            <div style={{ fontSize:11, color:C.muted }}>{s.name}</div>
+                          </div>
+                          <div style={{ minWidth:90 }}>
+                            <div style={{ fontSize:16, fontWeight:700, color:C.white }}>{fmt.usd(s.price)}</div>
+                            <div style={{ fontSize:12, fontWeight:700, color:s.changePct >= 0 ? C.accent : C.red }}>
+                              {s.changePct >= 0 ? "▲" : "▼"} {fmt.pct(s.changePct)}
+                            </div>
+                          </div>
+                          <VolBar vol={s.vol} avgVol={s.avgVol} />
+                          <div style={{ minWidth:140 }}>
+                            <div style={{ fontSize:10, color:C.muted, marginBottom:2 }}>Catalyst</div>
+                            <div style={{ fontSize:13, fontWeight:600, color:C.yellow }}>⚡ {s.catalyst}</div>
+                          </div>
+                          <Badge signal={s.signal} />
+                          <button onClick={() => askAboutStock(s)} style={{
+                            padding:"7px 14px", borderRadius:8, border:"none", cursor:"pointer",
+                            background:C.accent, color:C.bg, fontWeight:700, fontSize:12,
+                            whiteSpace:"nowrap", marginLeft:"auto",
+                          }}>Ask Wolf 🐺</button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
 
-    <!-- ════════════════════════════════════════════════════════════════
-         TAB 2 — VIRAL OPTIMIZER
-    ════════════════════════════════════════════════════════════════ -->
-    <div class="tab-panel" id="tab-optimizer">
-      <div class="optimizer-layout">
+              {/* JOURNAL */}
+              {tab === "journal" && (
+                <div>
+                  <h2 style={{ margin:"0 0 16px", fontSize:18, fontWeight:800, color:C.white }}>Trade Journal</h2>
 
-        <!-- Hashtag Generator -->
-        <div class="opt-card">
-          <h2>Hashtag Generator</h2>
-          <p class="opt-desc">Generate the best hashtags to maximize discoverability.</p>
-          <div class="row-2">
-            <select id="hashCategory" class="input-field">
-              <option value="general">General</option>
-              <option value="lifestyle">Lifestyle</option>
-              <option value="fitness">Fitness</option>
-              <option value="food">Food</option>
-              <option value="comedy">Comedy</option>
-              <option value="fashion">Fashion</option>
-              <option value="beauty">Beauty</option>
-              <option value="dance">Dance</option>
-              <option value="education">Education</option>
-              <option value="motivation">Motivation</option>
-              <option value="pets">Pets</option>
-              <option value="travel">Travel</option>
-            </select>
-            <input type="number" id="hashCount" class="input-field" value="25" min="5" max="30" placeholder="Count" />
-          </div>
-          <input type="text" id="hashKeywords" class="input-field" placeholder="Custom keywords (comma separated)..." style="margin-top:8px" />
-          <button class="btn btn-primary" id="genHashBtn" style="margin-top:12px">Generate Hashtags</button>
-          <div class="hashtag-output" id="hashtagOutput"></div>
-          <button class="btn btn-sm btn-outline" id="copyHashBtn" style="display:none;margin-top:8px">Copy All</button>
-        </div>
+                  <div style={{ background:C.card, border:`1px solid ${C.border}`, borderRadius:12, padding:16, marginBottom:18 }}>
+                    <div style={{ fontSize:11, fontWeight:700, color:C.accent, textTransform:"uppercase", letterSpacing:"1px", marginBottom:12 }}>Log New Trade</div>
+                    <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(110px,1fr))", gap:8 }}>
+                      <input type="date"   value={form.date}   onChange={e=>setForm(p=>({...p,date:e.target.value}))}                           style={{ ...INP, width:"100%" }} />
+                      <input type="text"   value={form.ticker} onChange={e=>setForm(p=>({...p,ticker:e.target.value.toUpperCase()}))} placeholder="Ticker"  style={{ ...INP, width:"100%" }} />
+                      <input type="number" value={form.entry}  onChange={e=>setForm(p=>({...p,entry:e.target.value}))}  placeholder="Entry $" style={{ ...INP, width:"100%" }} min="0" step="0.01" />
+                      <input type="number" value={form.exit}   onChange={e=>setForm(p=>({...p,exit:e.target.value}))}   placeholder="Exit $"  style={{ ...INP, width:"100%" }} min="0" step="0.01" />
+                      <input type="number" value={form.shares} onChange={e=>setForm(p=>({...p,shares:e.target.value}))} placeholder="Shares"  style={{ ...INP, width:"100%" }} min="1" step="1" />
+                      <select value={form.type} onChange={e=>setForm(p=>({...p,type:e.target.value}))} style={{ ...SEL, width:"100%" }}>
+                        <option value="LONG">LONG</option>
+                        <option value="SHORT">SHORT</option>
+                      </select>
+                    </div>
+                    <div style={{ display:"flex", gap:8, marginTop:8 }}>
+                      <input placeholder="Notes: setup, catalyst, what you learned..."
+                        value={form.notes} onChange={e=>setForm(p=>({...p,notes:e.target.value}))}
+                        onKeyDown={e=>e.key==="Enter" && addTrade()}
+                        style={{ ...INP, flex:1 }} />
+                      <button onClick={addTrade} style={{
+                        padding:"10px 20px", borderRadius:8, border:"none", cursor:"pointer",
+                        background:C.accent, color:C.bg, fontWeight:800, fontSize:13, whiteSpace:"nowrap",
+                      }}>+ Log Trade</button>
+                    </div>
+                    {formErr && (
+                      <div style={{ marginTop:8, fontSize:12, color:C.red, display:"flex", alignItems:"center", gap:5 }}>
+                        ⚠ {formErr}
+                      </div>
+                    )}
+                  </div>
 
-        <!-- Caption Generator -->
-        <div class="opt-card">
-          <h2>Caption Generator</h2>
-          <p class="opt-desc">AI-powered viral captions with hooks and CTAs.</p>
-          <input type="text" id="captionTopic" class="input-field" placeholder="What is your video about?" />
-          <label class="toggle-label" style="margin-top:10px">
-            <input type="checkbox" id="captionCTA" checked />
-            Include Call-to-Action
-          </label>
-          <button class="btn btn-primary" id="genCaptionBtn" style="margin-top:12px">Generate Caption</button>
-          <textarea id="captionOutput" class="caption-area" readonly placeholder="Your caption will appear here..."></textarea>
-          <button class="btn btn-sm btn-outline" id="copyCaptionBtn" style="display:none;margin-top:8px">Copy Caption</button>
-        </div>
+                  {trades.length === 0 ? (
+                    <div style={{ textAlign:"center", color:C.muted, padding:"48px 0", fontSize:14 }}>
+                      No trades logged yet. Make a play and track it.
+                    </div>
+                  ) : (
+                    <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
+                      {trades.map(t => (
+                        <div key={t.id} style={{
+                          background:C.card, border:`1px solid ${C.border}`, borderRadius:12,
+                          padding:"13px 16px", display:"flex", alignItems:"center", gap:14, flexWrap:"wrap",
+                          boxShadow:`inset 3px 0 0 ${t.status==="WIN" ? C.accent : C.red}`,
+                        }}>
+                          <div style={{ minWidth:80 }}>
+                            <div style={{ fontSize:14, fontWeight:800, color:C.white }}>{t.ticker}</div>
+                            <div style={{ fontSize:10, fontWeight:700, color:t.type==="LONG" ? C.accent : C.red }}>{t.type}</div>
+                            <div style={{ fontSize:10, color:C.muted }}>{t.date}</div>
+                          </div>
+                          <div style={{ flex:1, display:"flex", gap:18, flexWrap:"wrap" }}>
+                            {[["Entry",fmt.usd(t.entry)],["Exit",fmt.usd(t.exit)],["Shares",t.shares]].map(([l,v]) => (
+                              <div key={l}>
+                                <div style={{ fontSize:9, color:C.muted, textTransform:"uppercase", letterSpacing:"0.4px" }}>{l}</div>
+                                <div style={{ fontWeight:600, fontSize:13 }}>{v}</div>
+                              </div>
+                            ))}
+                          </div>
+                          {t.notes && (
+                            <div style={{ flex:2, minWidth:160, fontSize:12, color:C.muted, fontStyle:"italic", lineHeight:1.4 }}>
+                              "{t.notes}"
+                            </div>
+                          )}
+                          <div style={{ fontSize:16, fontWeight:800, color:t.pnl>=0?C.accent:C.red, minWidth:74, textAlign:"right" }}>
+                            {fmt.pnl(t.pnl)}
+                          </div>
+                          <button onClick={() => deleteTrade(t.id)} title="Delete" style={{
+                            background:"transparent", border:`1px solid ${C.border}`, color:C.muted,
+                            borderRadius:6, padding:"4px 9px", cursor:"pointer", fontSize:11, lineHeight:1,
+                          }}>✕</button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
 
-        <!-- Best Posting Times -->
-        <div class="opt-card">
-          <h2>Best Posting Times</h2>
-          <p class="opt-desc">Post at the right time to hit maximum viewers.</p>
-          <select id="tzSelect" class="input-field">
-            <option value="-8">PST (UTC-8)</option>
-            <option value="-7">MST (UTC-7)</option>
-            <option value="-6">CST (UTC-6)</option>
-            <option value="-5">EST (UTC-5)</option>
-            <option value="0">UTC</option>
-            <option value="1">CET (UTC+1)</option>
-            <option value="5">IST (UTC+5:30)</option>
-            <option value="8">CST China (UTC+8)</option>
-          </select>
-          <button class="btn btn-primary" id="scheduleBtn" style="margin-top:12px">Get Schedule</button>
-          <div class="schedule-output" id="scheduleOutput"></div>
-        </div>
+              {/* WOLF CHAT */}
+              {tab === "mentor" && (
+                <div style={{ display:"flex", flexDirection:"column", height:"calc(100vh - 200px)", minHeight:500 }}>
+                  <div style={{ marginBottom:12, flexShrink:0 }}>
+                    <h2 style={{ margin:0, fontSize:18, fontWeight:800, color:C.white }}>
+                      🐺 The Wolf{" "}
+                      <span style={{ fontSize:13, color:C.muted, fontWeight:400 }}>— 30-Year Market Veteran</span>
+                    </h2>
+                    <p style={{ margin:"3px 0 0", color:C.muted, fontSize:12 }}>
+                      Ask about setups, risk, psychology, tape reading — anything.
+                    </p>
+                  </div>
 
-        <!-- Trending Sounds -->
-        <div class="opt-card">
-          <h2>Trending Sounds</h2>
-          <p class="opt-desc">Use these sounds to ride trending audio waves.</p>
-          <button class="btn btn-primary" id="soundsBtn">Load Trending Sounds</button>
-          <div class="sounds-output" id="soundsOutput"></div>
-        </div>
+                  {/* Message list */}
+                  <div ref={chatRef} style={{
+                    flex:1, overflowY:"auto", display:"flex", flexDirection:"column", gap:10,
+                    padding:14, background:C.card, borderRadius:12, border:`1px solid ${C.border}`, marginBottom:10,
+                  }}>
+                    {messages.map(msg => (
+                      <div key={msg.id} style={{
+                        display:"flex", justifyContent:msg.role==="user"?"flex-end":"flex-start",
+                        alignItems:"flex-end", gap:8,
+                      }}>
+                        {msg.role === "assistant" && (
+                          <div style={{
+                            width:28, height:28, borderRadius:"50%", background:C.accent,
+                            display:"flex", alignItems:"center", justifyContent:"center",
+                            fontSize:13, flexShrink:0,
+                          }}>🐺</div>
+                        )}
+                        <div style={{
+                          maxWidth:"75%", padding:"10px 14px", borderRadius:12, fontSize:13, lineHeight:1.7,
+                          background:msg.role==="user" ? C.accent : C.surface,
+                          color:msg.role==="user" ? C.bg : C.text,
+                          borderBottomRightRadius:msg.role==="user" ? 3 : 12,
+                          borderBottomLeftRadius:msg.role==="assistant" ? 3 : 12,
+                          whiteSpace:"pre-wrap", wordBreak:"break-word",
+                        }}>{msg.content}</div>
+                      </div>
+                    ))}
 
-      </div>
-    </div>
+                    {loading && (
+                      <div style={{ display:"flex", alignItems:"center", gap:8 }}>
+                        <div style={{ width:28, height:28, borderRadius:"50%", background:C.accent, display:"flex", alignItems:"center", justifyContent:"center", fontSize:13 }}>🐺</div>
+                        <div style={{ background:C.surface, padding:"10px 14px", borderRadius:12, color:C.muted, fontSize:13 }}>
+                          Reading the tape<span className="dots">...</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
 
-    <!-- ════════════════════════════════════════════════════════════════
-         TAB 3 — PUBLISHER
-    ════════════════════════════════════════════════════════════════ -->
-    <div class="tab-panel" id="tab-publisher">
-      <div class="publisher-layout">
-        <div class="pub-card">
-          <h2>Post to TikTok</h2>
+                  {/* Quick questions */}
+                  <div style={{ display:"flex", gap:6, marginBottom:8, flexWrap:"wrap", flexShrink:0 }}>
+                    {QUICK_QS.map(q => (
+                      <button key={q} onClick={() => setChatInput(q)} style={{
+                        padding:"4px 11px", borderRadius:20, border:`1px solid ${C.border}`,
+                        background:"transparent", color:C.muted, fontSize:11, cursor:"pointer",
+                      }}>{q}</button>
+                    ))}
+                  </div>
 
-          <div class="token-section" id="tokenSection">
-            <p class="opt-desc">Connect your TikTok account to enable auto-posting.</p>
-            <div class="row-2">
-              <input type="text" id="accessTokenInput" class="input-field" placeholder="TikTok Access Token" />
-              <button class="btn btn-outline" id="saveTokenBtn">Save Token</button>
+                  {/* Input row */}
+                  <div style={{ display:"flex", gap:8, flexShrink:0 }}>
+                    <input
+                      value={chatInput}
+                      onChange={e => setChatInput(e.target.value)}
+                      onKeyDown={e => { if (e.key==="Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); } }}
+                      placeholder="Ask The Wolf anything about trading..."
+                      disabled={loading}
+                      style={{
+                        flex:1, padding:"12px 15px", borderRadius:10,
+                        background:C.card, border:`1px solid ${C.border}`,
+                        color:C.white, fontSize:13, outline:"none",
+                        opacity:loading ? 0.6 : 1,
+                      }}
+                    />
+                    <button onClick={sendMessage} disabled={loading || !chatInput.trim()} style={{
+                      padding:"12px 24px", borderRadius:10, border:"none",
+                      background:(loading || !chatInput.trim()) ? C.muted : C.accent,
+                      color:C.bg, fontWeight:800, fontSize:13, whiteSpace:"nowrap",
+                      cursor:(loading || !chatInput.trim()) ? "not-allowed" : "pointer",
+                      transition:"background 0.15s",
+                    }}>{loading ? "..." : "Send"}</button>
+                  </div>
+                </div>
+              )}
+
             </div>
-            <p class="small-text">Or <button class="link-btn" id="oauthBtn">Authenticate with TikTok OAuth</button></p>
-          </div>
+          </main>
 
-          <div class="pub-form">
-            <div class="upload-zone small" id="pubUploadZone">
-              <input type="file" id="pubVideoInput" accept="video/*" hidden />
-              <div id="pubPlaceholder">
-                <span>📁</span>
-                <p>Upload or select processed video</p>
-              </div>
-            </div>
-            <span id="pubSelectedFile" class="small-text"></span>
-
-            <input type="text" id="pubTitle" class="input-field" placeholder="Video title..." style="margin-top:12px" />
-            <textarea id="pubCaption" class="input-field" rows="3" placeholder="Caption..." style="margin-top:8px"></textarea>
-            <input type="text" id="pubHashtags" class="input-field" placeholder="#fyp #viral #trending ..." style="margin-top:8px" />
-
-            <select id="pubPrivacy" class="input-field" style="margin-top:8px">
-              <option value="PUBLIC_TO_EVERYONE">Public</option>
-              <option value="MUTUAL_FOLLOW_FRIENDS">Friends</option>
-              <option value="SELF_ONLY">Only Me (Draft)</option>
-            </select>
-
-            <div class="pub-actions" style="margin-top:16px">
-              <button class="btn btn-primary" id="postNowBtn">Post Now</button>
-              <button class="btn btn-outline" id="scheduleNowBtn">Schedule for Later</button>
-            </div>
-
-            <div id="postResult" class="post-result" style="display:none"></div>
-          </div>
-
-          <!-- Schedule datetime picker (hidden by default) -->
-          <div id="schedulePicker" class="schedule-picker" style="display:none">
-            <h3>Pick a Date &amp; Time</h3>
-            <input type="datetime-local" id="scheduleDateTime" class="input-field" />
-            <button class="btn btn-primary" id="confirmScheduleBtn" style="margin-top:10px">Confirm Schedule</button>
-          </div>
+          <style>{`
+            @keyframes dots { 0%{opacity:1} 33%{opacity:0.3} 66%{opacity:0.7} 100%{opacity:1} }
+            .dots { animation: dots 1.2s infinite; }
+            ::-webkit-scrollbar { width:5px; height:5px; }
+            ::-webkit-scrollbar-track { background:transparent; }
+            ::-webkit-scrollbar-thumb { background:${C.border}; border-radius:3px; }
+            input[type=number]::-webkit-inner-spin-button,
+            input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
+            input[type=number] { -moz-appearance:textfield; }
+            button:focus-visible { outline:2px solid ${C.accent}; outline-offset:2px; }
+            input:focus, select:focus { border-color:${C.accent} !important; }
+          `}</style>
         </div>
-      </div>
-    </div>
+      );
+    }
 
-    <!-- ════════════════════════════════════════════════════════════════
-         TAB 4 — SCHEDULER
-    ════════════════════════════════════════════════════════════════ -->
-    <div class="tab-panel" id="tab-scheduler">
-      <div class="scheduler-layout">
-        <div class="sched-header">
-          <h2>Scheduled Posts</h2>
-          <button class="btn btn-outline btn-sm" id="refreshScheduleBtn">Refresh</button>
-        </div>
-        <div id="scheduledList" class="scheduled-list">
-          <p class="empty-state">No scheduled posts yet. Use the Publisher tab to schedule posts.</p>
-        </div>
-      </div>
-    </div>
-
-  </main>
-
-  <!-- ── Toast notification ─────────────────────────────────────────────────── -->
-  <div id="toast" class="toast" style="display:none"></div>
-
-  <script src="/static/js/app.js"></script>
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
 </body>
 </html>
