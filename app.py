@@ -81,6 +81,59 @@ def index():
     return render_template("index.html")
 
 
+@app.route("/barbershop")
+def barbershop():
+    return render_template("barbershop.html")
+
+
+@app.route("/api/ai/validate-filters", methods=["POST"])
+def ai_validate_filters():
+    """Proxy Anthropic API call server-side so the key never touches the browser."""
+    import json as _json
+    data = request.get_json() or {}
+    prompt = data.get("prompt", "")
+    context = data.get("context", "")
+
+    api_key = os.getenv("ANTHROPIC_API_KEY", "")
+    if not api_key:
+        # No key configured — return a pass-through so the UI still works
+        return jsonify({
+            "filters": prompt.split("\n\n")[-1].strip() if "\n\n" in prompt else "",
+            "issues_found": [],
+            "fixes_applied": [],
+            "confidence": 75,
+        })
+
+    system_prompt = (
+        "You are an expert video processing engineer. "
+        "Your job is to analyze ffmpeg filter chains and fix any issues. "
+        "You respond ONLY with a valid JSON object, no markdown, no explanation. "
+        'Return: { "filters": "ffmpeg_vf_filter_string", "issues_found": ["list"], '
+        '"fixes_applied": ["list"], "confidence": 0-100 } '
+        "The filter string is for the -vf argument. Keep it compatible with ffmpeg 4.x+. "
+        "Never use colorlevels - use curves or eq instead. Use drawtext for text overlays. "
+        "Safe zone: hook text y position should be between 300 and h-380 for 1080x1920."
+    )
+
+    try:
+        import anthropic
+        client = anthropic.Anthropic(api_key=api_key)
+        message = client.messages.create(
+            model="claude-sonnet-4-6",
+            max_tokens=1000,
+            system=system_prompt,
+            messages=[{"role": "user", "content": f"{context}\n\n{prompt}"}],
+        )
+        text = message.content[0].text.strip()
+        # Strip markdown fences if the model wraps the JSON
+        if text.startswith("```"):
+            lines = text.splitlines()
+            text = "\n".join(lines[1:-1] if lines[-1] == "```" else lines[1:])
+        return jsonify(_json.loads(text))
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
 @app.route("/api/upload", methods=["POST"])
 def upload_video():
     if "video" not in request.files:
