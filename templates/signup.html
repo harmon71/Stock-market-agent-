@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — TikViral Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080812; --surface: #0f0f1e; --border: #242440;
+      --accent: #ff2d55; --green: #00e676; --text: #e8e8f4; --text-dim: #7a7a9a; --radius: 14px;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+    .logo { font-size: 22px; font-weight: 800; margin-bottom: 32px; text-align: center; }
+    .logo span { color: var(--accent); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; width: 100%; max-width: 420px; }
+    h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .subtitle { color: var(--text-dim); font-size: 14px; margin-bottom: 28px; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+    input { width: 100%; background: #0d0d20; border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 11px 14px; font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.2s; }
+    input:focus { border-color: var(--accent); }
+    .btn { display: block; width: 100%; padding: 13px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; border: none; font-family: inherit; transition: all 0.2s; }
+    .btn-primary { background: var(--accent); color: #fff; margin-top: 8px; }
+    .btn-primary:hover { background: #e0204a; }
+    .error { background: rgba(255,45,85,0.1); border: 1px solid rgba(255,45,85,0.3); color: var(--accent); padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
+    .perks { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+    .perk { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-dim); }
+    .perk::before { content: '✓'; color: var(--green); font-weight: 700; }
+    .footer-link { text-align: center; margin-top: 20px; font-size: 13px; color: var(--text-dim); }
+    .footer-link a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+    .terms { font-size: 11px; color: var(--text-dim); text-align: center; margin-top: 12px; }
+    .back-link { text-align: center; margin-top: 20px; }
+    .back-link a { color: var(--text-dim); font-size: 13px; text-decoration: none; }
+    .back-link a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <a href="/" class="logo">TikViral<span>Pro</span></a>
+
+  <div class="card">
+    <h1>Create your free account</h1>
+    <p class="subtitle">Start growing on TikTok today</p>
+
+    <div class="perks">
+      <div class="perk">5 free video exports every month</div>
+      <div class="perk">Hashtag &amp; caption generator included</div>
+      <div class="perk">No credit card required</div>
+    </div>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+      <div class="field">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="Jane Smith" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="password">Password <span style="color:var(--text-dim);font-weight:400">(min 8 chars)</span></label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="new-password" minlength="8" />
+      </div>
+      <button type="submit" class="btn btn-primary">Create Free Account</button>
+      <p class="terms">By signing up you agree to our Terms of Service and Privacy Policy.</p>
+    </form>
+
+    <hr class="divider" />
+
+    <div class="footer-link">
+      Already have an account? <a href="/login">Log in</a>
+    </div>
+  </div>
+
+  <div class="back-link">
+    <a href="/">&larr; Back to home</a>
+  </div>
+</body>
+</html>

@@ -7,6 +7,29 @@ const state = {
   pubVideoFile: null,
 };
 
+/* ── Pro gate ──────────────────────────────────────────────────────────────── */
+function showProGate(title, msg) {
+  document.getElementById('proGateTitle').textContent = title || 'Pro Feature';
+  document.getElementById('proGateMsg').textContent = msg || 'Upgrade to Pro to unlock this feature.';
+  document.getElementById('proGate').classList.add('visible');
+}
+
+function handleApiError(data) {
+  if (data.code === 'upgrade') {
+    showProGate('Pro Plan Required', data.error);
+    return true;
+  }
+  if (data.code === 'limit') {
+    showProGate('Export Limit Reached', data.error + ' Upgrade to Pro for unlimited exports.');
+    return true;
+  }
+  if (data.code === 'auth') {
+    window.location.href = '/login';
+    return true;
+  }
+  return false;
+}
+
 /* ── Utility ─────────────────────────────────────────────────────────────────── */
 function toast(msg, duration = 3000) {
   const el = document.getElementById('toast');
@@ -231,7 +254,7 @@ document.getElementById('processBtn').addEventListener('click', async () => {
     const data = await resp.json();
     document.getElementById('processingMsg').style.display = 'none';
 
-    if (data.error) { toast('Error: ' + data.error); return; }
+    if (data.error) { if (!handleApiError(data)) toast('Error: ' + data.error); return; }
 
     state.processedFile = data.filename;
     const outputVideo = document.getElementById('outputVideo');
@@ -409,6 +432,9 @@ document.getElementById('postNowBtn').addEventListener('click', async () => {
     result.className = 'post-result success';
     result.innerHTML = `Posted! Publish ID: <strong>${data.publish_id}</strong>`;
     toast('Video posted to TikTok!');
+  } else if (data.code) {
+    result.style.display = 'none';
+    handleApiError(data);
   } else {
     result.className = 'post-result error';
     result.innerHTML = `Error: ${JSON.stringify(data.error || data)}`;

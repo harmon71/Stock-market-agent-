@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — TikViral Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080812; --surface: #0f0f1e; --surface2: #161628; --border: #242440;
+      --accent: #ff2d55; --green: #00e676; --text: #e8e8f4; --text-dim: #7a7a9a; --radius: 14px;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 64px; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-size: 18px; font-weight: 800; text-decoration: none; color: var(--text); }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 16px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; padding: 9px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; text-decoration: none; transition: all 0.2s; font-family: inherit; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #e0204a; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-full { width: 100%; justify-content: center; padding: 14px; font-size: 15px; }
+
+    .page { max-width: 1000px; margin: 0 auto; padding: 60px 24px; }
+    .page-title { font-size: 48px; font-weight: 900; letter-spacing: -2px; text-align: center; margin-bottom: 12px; }
+    .page-sub { text-align: center; color: var(--text-dim); font-size: 16px; margin-bottom: 56px; }
+
+    .error { background: rgba(255,45,85,0.1); border: 1px solid rgba(255,45,85,0.3); color: var(--accent); padding: 12px 16px; border-radius: 8px; font-size: 14px; margin-bottom: 24px; text-align: center; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .plan {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 32px; position: relative; display: flex; flex-direction: column;
+    }
+    .plan.featured { border-color: var(--accent); }
+    .plan-badge {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 4px 14px; border-radius: 20px; white-space: nowrap;
+    }
+    .current-badge {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--green); color: #000; font-size: 11px; font-weight: 700;
+      padding: 4px 14px; border-radius: 20px; white-space: nowrap;
+    }
+    .plan-tier { font-size: 13px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .plan-price { font-size: 52px; font-weight: 900; letter-spacing: -2px; line-height: 1; margin-bottom: 4px; }
+    .plan-price span { font-size: 22px; font-weight: 500; color: var(--text-dim); }
+    .plan-period { font-size: 13px; color: var(--text-dim); margin-bottom: 24px; }
+    .features { list-style: none; display: flex; flex-direction: column; gap: 12px; flex: 1; margin-bottom: 28px; }
+    .features li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; }
+    .features li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+    .features li.no::before { content: '✗'; color: var(--text-dim); }
+    .features li.no { color: var(--text-dim); }
+
+    .faq { margin-top: 64px; }
+    .faq h2 { font-size: 32px; font-weight: 800; text-align: center; letter-spacing: -1px; margin-bottom: 32px; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 20px 0; }
+    .faq-q { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .faq-a { font-size: 14px; color: var(--text-dim); line-height: 1.7; }
+
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+      .page-title { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">TikViral<span>Pro</span></a>
+  <div class="nav-links">
+    {% if user %}
+      <a href="/app" class="btn btn-outline">Back to App</a>
+      {% if user.stripe_customer_id %}
+        <a href="/billing/portal" class="btn btn-primary">Manage Billing</a>
+      {% endif %}
+    {% else %}
+      <a href="/login" class="btn btn-outline">Log In</a>
+      <a href="/signup" class="btn btn-primary">Start Free</a>
+    {% endif %}
+  </div>
+</nav>
+
+<div class="page">
+  <h1 class="page-title">Simple Pricing</h1>
+  <p class="page-sub">Start free. Grow fast. Upgrade when you need more.</p>
+
+  {% if error %}
+  <div class="error">{{ error }} — Please add your Stripe price IDs to .env to enable payments.</div>
+  {% endif %}
+
+  <div class="grid">
+    <!-- Free -->
+    <div class="plan {% if user and user.plan == 'free' %}{% endif %}">
+      {% if user and user.plan == 'free' %}
+      <div class="current-badge">YOUR PLAN</div>
+      {% endif %}
+      <div class="plan-tier">Starter</div>
+      <div class="plan-price">$0</div>
+      <div class="plan-period">Free forever</div>
+      <ul class="features">
+        <li>5 video exports per month</li>
+        <li>TikTok 9:16 auto-format</li>
+        <li>7 cinematic filters</li>
+        <li>Hashtag generator</li>
+        <li>AI caption writer</li>
+        <li>Viral score analysis</li>
+        <li>Best posting time guide</li>
+        <li class="no">TikTok auto-posting</li>
+        <li class="no">Post scheduling</li>
+        <li class="no">Team seats</li>
+      </ul>
+      {% if user and user.plan == 'free' %}
+        <a href="/app" class="btn btn-outline btn-full">Go to App</a>
+      {% elif user %}
+        <span class="btn btn-outline btn-full" style="cursor:default;opacity:0.5">Current Plan</span>
+      {% else %}
+        <a href="/signup" class="btn btn-outline btn-full">Get Started Free</a>
+      {% endif %}
+    </div>
+
+    <!-- Pro -->
+    <div class="plan featured">
+      {% if user and user.plan == 'pro' %}
+      <div class="current-badge">YOUR PLAN</div>
+      {% else %}
+      <div class="plan-badge">MOST POPULAR</div>
+      {% endif %}
+      <div class="plan-tier">Pro</div>
+      <div class="plan-price">$19<span>/mo</span></div>
+      <div class="plan-period">Cancel anytime</div>
+      <ul class="features">
+        {% for f in plans.pro.features %}
+        <li>{{ f }}</li>
+        {% endfor %}
+      </ul>
+      {% if user and user.plan == 'pro' %}
+        <a href="/billing/portal" class="btn btn-primary btn-full">Manage Subscription</a>
+      {% elif user %}
+        <a href="/billing/checkout/pro" class="btn btn-primary btn-full">{{ plans.pro.cta }}</a>
+      {% else %}
+        <a href="/signup?plan=pro" class="btn btn-primary btn-full">{{ plans.pro.cta }}</a>
+      {% endif %}
+    </div>
+
+    <!-- Agency -->
+    <div class="plan">
+      {% if user and user.plan == 'agency' %}
+      <div class="current-badge">YOUR PLAN</div>
+      {% endif %}
+      <div class="plan-tier">Agency</div>
+      <div class="plan-price">$79<span>/mo</span></div>
+      <div class="plan-period">Cancel anytime</div>
+      <ul class="features">
+        {% for f in plans.agency.features %}
+        <li>{{ f }}</li>
+        {% endfor %}
+      </ul>
+      {% if user and user.plan == 'agency' %}
+        <a href="/billing/portal" class="btn btn-outline btn-full">Manage Subscription</a>
+      {% elif user %}
+        <a href="/billing/checkout/agency" class="btn btn-outline btn-full">{{ plans.agency.cta }}</a>
+      {% else %}
+        <a href="/signup?plan=agency" class="btn btn-outline btn-full">{{ plans.agency.cta }}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q">Can I cancel my subscription anytime?</div>
+      <div class="faq-a">Yes. Cancel from the billing portal with one click. You keep Pro access until the end of your billing period.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What happens when I hit my free export limit?</div>
+      <div class="faq-a">You can still upload and use all the optimization tools (hashtags, captions, schedule). Exports reset at the start of each month, or upgrade to Pro for unlimited exports.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do I need a TikTok account?</div>
+      <div class="faq-a">No — you can use TikViral Pro to edit and download videos without connecting TikTok. Auto-posting and scheduling require connecting your TikTok account (Pro and Agency plans).</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What video formats do you support?</div>
+      <div class="faq-a">MP4, MOV, AVI, MKV, WEBM, and M4V. For audio: MP3, WAV, M4A, AAC.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is there an annual discount?</div>
+      <div class="faq-a">Contact us about annual billing for 2 months free on any plan.</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

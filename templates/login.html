@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — TikViral Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080812; --surface: #0f0f1e; --border: #242440;
+      --accent: #ff2d55; --text: #e8e8f4; --text-dim: #7a7a9a; --radius: 14px;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+    .logo { font-size: 22px; font-weight: 800; margin-bottom: 32px; text-align: center; }
+    .logo span { color: var(--accent); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; width: 100%; max-width: 400px; }
+    h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .subtitle { color: var(--text-dim); font-size: 14px; margin-bottom: 28px; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+    input { width: 100%; background: #0d0d20; border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 11px 14px; font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.2s; }
+    input:focus { border-color: var(--accent); }
+    .btn { display: block; width: 100%; padding: 13px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; border: none; font-family: inherit; transition: all 0.2s; }
+    .btn-primary { background: var(--accent); color: #fff; margin-top: 8px; }
+    .btn-primary:hover { background: #e0204a; }
+    .error { background: rgba(255,45,85,0.1); border: 1px solid rgba(255,45,85,0.3); color: var(--accent); padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
+    .footer-link { text-align: center; margin-top: 20px; font-size: 13px; color: var(--text-dim); }
+    .footer-link a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+    .back-link { text-align: center; margin-top: 20px; }
+    .back-link a { color: var(--text-dim); font-size: 13px; text-decoration: none; }
+    .back-link a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <a href="/" class="logo">TikViral<span>Pro</span></a>
+
+  <div class="card">
+    <h1>Welcome back</h1>
+    <p class="subtitle">Log in to your TikViral Pro account</p>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn-primary">Log In</button>
+    </form>
+
+    <hr class="divider" />
+
+    <div class="footer-link">
+      Don't have an account? <a href="/signup">Sign up free</a>
+    </div>
+  </div>
+
+  <div class="back-link">
+    <a href="/">&larr; Back to home</a>
+  </div>
+</body>
+</html>

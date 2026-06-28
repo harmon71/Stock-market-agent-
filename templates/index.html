@@ -3,17 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TikTok Viral Video Editor</title>
+  <title>TikViral Pro — Editor</title>
   <link rel="stylesheet" href="/static/css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .user-bar { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+    .plan-chip {
+      padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    .plan-free  { background: rgba(126,87,194,0.2); color: #c9b8f5; }
+    .plan-pro   { background: rgba(255,45,85,0.2);  color: #ff2d55; }
+    .plan-agency{ background: rgba(0,230,118,0.2);  color: #00e676; }
+    .usage-bar-wrap { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-dim); }
+    .usage-bar-bg { width: 80px; height: 5px; background: var(--surface3); border-radius: 3px; }
+    .usage-bar-fill { height: 5px; background: var(--accent); border-radius: 3px; transition: width 0.4s; }
+    .upgrade-link { color: var(--accent); font-size: 12px; text-decoration: none; font-weight: 600; }
+    .upgrade-link:hover { text-decoration: underline; }
+    .user-name { font-size: 13px; color: var(--text-dim); }
+    .logout-link { font-size: 12px; color: var(--text-dim); text-decoration: none; }
+    .logout-link:hover { color: var(--text); }
+    /* Pro gate overlay */
+    .pro-gate {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+      z-index: 500; align-items: center; justify-content: center;
+    }
+    .pro-gate.visible { display: flex; }
+    .pro-gate-box {
+      background: #0f0f1e; border: 1px solid #ff2d55; border-radius: 14px;
+      padding: 40px; max-width: 420px; width: 90%; text-align: center;
+    }
+    .pro-gate-box h2 { font-size: 22px; margin-bottom: 10px; }
+    .pro-gate-box p { color: #7a7a9a; font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+    .pro-gate-box .btn { display: inline-block; padding: 12px 28px; background: #ff2d55; color: #fff; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 14px; }
+    .pro-gate-box .dismiss { display: block; margin-top: 12px; background: none; border: none; color: #7a7a9a; cursor: pointer; font-size: 13px; font-family: inherit; }
+    .pro-gate-box .dismiss:hover { color: #e8e8f4; }
+    /* limit-hit toast variant */
+    .toast-upgrade { border-color: #ff2d55 !important; }
+  </style>
 </head>
 <body>
   <!-- ── Header ─────────────────────────────────────────────────────── -->
   <header class="header">
     <div class="logo">
       <span class="logo-icon">🎬</span>
-      <span>TikTok <strong>Viral Editor</strong></span>
+      <span>TikViral <strong>Pro</strong></span>
     </div>
     <nav class="header-nav">
       <button class="tab-btn active" data-tab="editor">Editor</button>
@@ -21,8 +56,32 @@
       <button class="tab-btn" data-tab="publisher">Publisher</button>
       <button class="tab-btn" data-tab="scheduler">Scheduler</button>
     </nav>
-    <button class="btn btn-sm btn-outline" id="connectTikTokBtn">Connect TikTok</button>
+    <div class="user-bar">
+      {% if export_limit == -1 %}
+        <span class="plan-chip plan-{{ user.plan }}">{{ plan_label }}</span>
+      {% else %}
+        <div class="usage-bar-wrap" title="{{ usage.exports_count }}/{{ export_limit }} exports used">
+          <span>{{ usage.exports_count }}/{{ export_limit }}</span>
+          <div class="usage-bar-bg"><div class="usage-bar-fill" style="width:{{ [[(usage.exports_count / export_limit * 100)|int, 0]|max, 100]|min }}%"></div></div>
+          <a href="/pricing" class="upgrade-link">Upgrade</a>
+        </div>
+        <span class="plan-chip plan-free">{{ plan_label }}</span>
+      {% endif %}
+      <span class="user-name">{{ user.name or user.email.split('@')[0] }}</span>
+      <a href="/logout" class="logout-link">Log out</a>
+    </div>
   </header>
+
+  <!-- Pro gate modal -->
+  <div class="pro-gate" id="proGate">
+    <div class="pro-gate-box">
+      <div style="font-size:40px;margin-bottom:12px">🚀</div>
+      <h2 id="proGateTitle">Pro Feature</h2>
+      <p id="proGateMsg">This feature requires a Pro or Agency plan.</p>
+      <a href="/pricing" class="btn">View Plans — from $19/mo</a>
+      <button class="dismiss" onclick="document.getElementById('proGate').classList.remove('visible')">No thanks, stay on Starter</button>
+    </div>
+  </div>
 
   <!-- ── Main App ───────────────────────────────────────────────────── -->
   <main class="app-container">
