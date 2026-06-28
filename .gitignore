@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Environment
+.env
+*.env.local
+
+# Database
+*.db
+*.sqlite3
+
+# Uploads / processed media (user content, not code)
+static/uploads/
+static/processed/
+static/music/
+
+# Scheduled posts data
+scheduled_posts.json
+
+# IDE / OS
+.DS_Store
+.vscode/
+.idea/
+Thumbs.db
