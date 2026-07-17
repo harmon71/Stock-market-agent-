@@ -11,3 +11,4 @@ imageio==2.34.2
 imageio-ffmpeg==0.5.1
 werkzeug==3.0.3
 anthropic>=0.25.0
+gTTS>=2.5.0

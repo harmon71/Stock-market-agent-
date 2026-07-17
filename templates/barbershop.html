@@ -22,7 +22,6 @@
   --red: #ff3b5c;
   --text: #e8e8f4;
   --muted: #4a4a6a;
-  --muted2: #2e2e48;
   --success: #00ff88;
   --radius: 14px;
   --radius-sm: 8px;
@@ -37,7 +36,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ── LAYOUT ── */
 .app {
   display: grid;
   grid-template-columns: 1fr 360px;
@@ -62,14 +60,7 @@ header {
   z-index: 100;
   gap: 16px;
 }
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
+.logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .logo-icon {
   width: 32px; height: 32px;
   background: linear-gradient(135deg, var(--cyan), var(--purple));
@@ -78,16 +69,13 @@ header {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 16px; color: #fff;
 }
-
 .logo-name {
   font-size: 13px; font-weight: 700;
   letter-spacing: 0.06em;
   background: linear-gradient(90deg, var(--cyan), var(--purple));
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
-
 .header-sep { flex: 1; }
-
 .status-badge {
   display: flex; align-items: center; gap: 6px;
   font-size: 11px; font-weight: 600;
@@ -95,27 +83,16 @@ header {
   text-transform: uppercase;
 }
 .status-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
+  width: 6px; height: 6px; border-radius: 50%;
   background: var(--muted);
   transition: background 0.3s, box-shadow 0.3s;
 }
-.status-dot.active {
-  background: var(--success);
-  box-shadow: 0 0 8px var(--success);
-}
-.status-dot.processing {
-  background: var(--gold);
-  box-shadow: 0 0 8px var(--gold);
-  animation: pulse 1s infinite;
-}
-.status-dot.error {
-  background: var(--red);
-  box-shadow: 0 0 8px var(--red);
-}
+.status-dot.active  { background: var(--success); box-shadow: 0 0 8px var(--success); }
+.status-dot.processing { background: var(--gold); box-shadow: 0 0 8px var(--gold); animation: pulse 1s infinite; }
+.status-dot.error   { background: var(--red); box-shadow: 0 0 8px var(--red); }
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
 
-/* ── MAIN ── */
+/* ── LAYOUT ── */
 main {
   grid-area: main;
   padding: 28px;
@@ -124,8 +101,6 @@ main {
   gap: 20px;
   overflow-y: auto;
 }
-
-/* ── SIDEBAR ── */
 aside {
   grid-area: sidebar;
   border-left: 1px solid var(--border);
@@ -146,165 +121,78 @@ aside {
   position: relative;
   overflow: hidden;
 }
-
 .drop-zone::before {
   content: '';
   position: absolute; inset: 0;
   background: radial-gradient(ellipse at 50% 0%, rgba(0,212,255,0.04) 0%, transparent 70%);
   pointer-events: none;
 }
-
 .drop-zone:hover, .drop-zone.drag-over {
   border-color: var(--cyan);
   background: rgba(0,212,255,0.04);
   box-shadow: 0 0 40px rgba(0,212,255,0.08);
 }
-
-.drop-icon {
-  font-size: 40px;
-  margin-bottom: 12px;
-  display: block;
-}
-
-.drop-title {
-  font-size: 17px; font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.drop-sub {
-  font-size: 13px; color: var(--muted);
-}
-
-input[type="file"] {
-  position: absolute; inset: 0;
-  opacity: 0; cursor: pointer;
-}
+.drop-icon { font-size: 40px; margin-bottom: 12px; display: block; }
+.drop-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.drop-sub { font-size: 13px; color: var(--muted); }
+input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 
 /* ── VIDEO PREVIEW ── */
-.preview-section {
-  display: none;
-  gap: 24px;
-}
+.preview-section { display: none; gap: 24px; }
 .preview-section.visible { display: flex; }
-
-.video-wrap {
-  flex: 0 0 auto;
-  position: relative;
-  width: 200px;
-}
-
+.video-wrap { flex: 0 0 auto; width: 200px; }
 .video-wrap video {
-  width: 100%;
-  border-radius: 10px;
-  display: block;
-  background: #000;
-  border: 1px solid var(--border);
+  width: 100%; border-radius: 10px; display: block;
+  background: #000; border: 1px solid var(--border);
 }
-
-.video-info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  justify-content: center;
-}
-
-.info-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.info-chip {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 10px 14px;
-}
-
-.info-chip-label {
-  font-size: 10px; font-weight: 600;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 3px;
-}
-
-.info-chip-val {
-  font-size: 14px; font-weight: 700;
-}
+.video-info { flex: 1; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.info-chip { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; }
+.info-chip-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.info-chip-val { font-size: 14px; font-weight: 700; }
 
 /* ── CANVAS PREVIEW ── */
-.canvas-section {
-  display: none;
-  gap: 20px;
-  align-items: flex-start;
-}
+.canvas-section { display: none; gap: 20px; align-items: flex-start; }
 .canvas-section.visible { display: flex; }
-
-.canvas-wrap {
-  flex: 0 0 auto;
-  position: relative;
-}
-
+.canvas-wrap { flex: 0 0 auto; position: relative; }
 canvas#previewCanvas {
-  width: 180px;
-  height: 320px;
-  border-radius: 10px;
-  display: block;
-  background: #000;
-  border: 1px solid var(--border);
+  width: 180px; height: 320px;
+  border-radius: 10px; display: block;
+  background: #000; border: 1px solid var(--border);
 }
-
-.canvas-label {
-  font-size: 10px; font-weight: 600;
-  letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--muted); text-align: center;
-  margin-top: 6px;
+.canvas-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: center; margin-top: 6px; }
+.canvas-meta { flex: 1; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.ba-btn {
+  background: var(--surface);
+  border: 1.5px solid var(--border-bright);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 12px; font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.04em;
+  transition: all 0.15s;
+  display: inline-flex; align-items: center; gap: 6px;
 }
+.ba-btn:hover, .ba-btn.active { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-dim); }
 
 /* ── SECTION CARDS ── */
-.section-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
+.section-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .section-head {
   padding: 14px 18px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  display: flex; align-items: center; gap: 10px;
   border-bottom: 1px solid var(--border);
-  cursor: pointer;
-  user-select: none;
+  cursor: pointer; user-select: none;
 }
-
-.section-head-icon {
-  font-size: 16px;
-  width: 28px; text-align: center;
-}
-
-.section-head-title {
-  font-size: 13px; font-weight: 700;
-  letter-spacing: 0.04em;
-  flex: 1;
-}
-
-.section-chevron {
-  font-size: 12px; color: var(--muted);
-  transition: transform 0.2s;
-}
+.section-head-icon { font-size: 16px; width: 28px; text-align: center; }
+.section-head-title { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; flex: 1; }
+.section-chevron { font-size: 12px; color: var(--muted); transition: transform 0.2s; }
 .section-card.collapsed .section-chevron { transform: rotate(-90deg); }
 .section-card.collapsed .section-body { display: none; }
+.section-body { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
 
-.section-body {
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-/* ── CONTROLS ── */
+/* ── FORM CONTROLS ── */
 .field { display: flex; flex-direction: column; gap: 6px; }
 
 label {
@@ -313,7 +201,7 @@ label {
   color: var(--muted);
 }
 
-input[type="text"], textarea {
+input[type="text"], textarea, select {
   background: var(--surface);
   border: 1px solid var(--border-bright);
   border-radius: var(--radius-sm);
@@ -325,18 +213,20 @@ input[type="text"], textarea {
   transition: border-color 0.2s, box-shadow 0.2s;
   width: 100%;
 }
-input[type="text"]:focus, textarea:focus {
+select {
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%234a4a6a' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+input[type="text"]:focus, textarea:focus, select:focus {
   border-color: var(--cyan);
   box-shadow: 0 0 0 3px rgba(0,212,255,0.08);
 }
 
-/* Toggle grid */
-.toggle-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
+.toggle-grid { display: flex; flex-wrap: wrap; gap: 6px; }
 .toggle-btn {
   background: var(--surface);
   border: 1.5px solid var(--border-bright);
@@ -350,16 +240,9 @@ input[type="text"]:focus, textarea:focus {
   letter-spacing: 0.03em;
 }
 .toggle-btn:hover { color: var(--text); border-color: var(--muted); }
-.toggle-btn.active {
-  background: var(--cyan-dim);
-  border-color: var(--cyan);
-  color: var(--cyan);
-}
+.toggle-btn.active { background: var(--cyan-dim); border-color: var(--cyan); color: var(--cyan); }
 
-/* Slider */
-.slider-row {
-  display: flex; align-items: center; gap: 12px;
-}
+.slider-row { display: flex; align-items: center; gap: 12px; }
 input[type="range"] {
   flex: 1; -webkit-appearance: none;
   height: 3px; background: var(--border-bright);
@@ -373,67 +256,64 @@ input[type="range"]::-webkit-slider-thumb {
   cursor: pointer;
   box-shadow: 0 0 6px rgba(0,212,255,0.5);
 }
-.slider-val {
+.slider-val { font-size: 12px; font-weight: 700; color: var(--cyan); min-width: 44px; text-align: right; }
+
+.check-row { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.check-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--cyan); cursor: pointer; flex-shrink: 0; }
+.check-row span { font-size: 13px; font-weight: 500; }
+
+/* ── STYLE CARD GRID ── */
+.style-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.style-card {
+  border: 1.5px solid var(--border-bright);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--surface);
+}
+.style-card:hover { border-color: var(--muted); }
+.style-card.active { border-color: var(--cyan); background: var(--cyan-dim); }
+.style-card canvas { width: 100%; height: 40px; display: block; }
+.style-card-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  padding: 4px 6px 6px;
+}
+.style-card.active .style-card-label { color: var(--cyan); }
+
+/* ── TRIM TIME ROW ── */
+.trim-chips { display: flex; gap: 8px; margin-top: 4px; }
+.trim-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
   font-size: 12px; font-weight: 700;
   color: var(--cyan);
-  min-width: 36px; text-align: right;
-}
-
-/* Checkbox row */
-.check-row {
-  display: flex; align-items: center; gap: 10px;
-  cursor: pointer;
-}
-.check-row input[type="checkbox"] {
-  width: 16px; height: 16px;
-  accent-color: var(--cyan);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.check-row span {
-  font-size: 13px; font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ── SIDEBAR ── */
-.sidebar-head {
-  padding: 18px 20px 14px;
-  border-bottom: 1px solid var(--border);
-}
-.sidebar-head-title {
-  font-size: 12px; font-weight: 700;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--muted);
-}
-
-/* Log */
-.log-wrap {
-  flex: 1;
-  overflow-y: auto;
-  padding: 12px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
+.sidebar-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); }
+.sidebar-head-title { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.log-wrap { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
 .log-entry {
-  display: flex;
-  gap: 8px;
-  font-size: 12px;
-  line-height: 1.5;
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  display: flex; gap: 8px; font-size: 12px; line-height: 1.5;
+  padding: 6px 10px; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--border);
   animation: fadeIn 0.2s ease;
 }
-
-@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-
+@keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
 .log-time { color: var(--muted); flex-shrink: 0; font-variant-numeric: tabular-nums; }
 .log-icon { flex-shrink: 0; }
 .log-msg { color: var(--text); flex: 1; }
-
-.log-entry.info { border-color: var(--border); }
 .log-entry.success { border-color: rgba(0,255,136,0.2); }
 .log-entry.success .log-msg { color: var(--success); }
 .log-entry.error { border-color: rgba(255,59,92,0.2); }
@@ -443,127 +323,75 @@ input[type="range"]::-webkit-slider-thumb {
 .log-entry.warn { border-color: rgba(255,217,74,0.2); }
 .log-entry.warn .log-msg { color: var(--gold); }
 
-/* ── PROCESS BUTTON ── */
-.process-wrap {
-  padding: 16px;
-  border-top: 1px solid var(--border);
-}
-
+/* ── PROCESS ── */
+.process-wrap { padding: 16px; border-top: 1px solid var(--border); }
 .process-btn {
-  width: 100%;
-  padding: 14px;
+  width: 100%; padding: 14px;
   background: linear-gradient(135deg, var(--cyan), var(--purple));
-  border: none;
-  border-radius: var(--radius-sm);
-  color: #fff;
-  font-family: 'Inter', sans-serif;
-  font-size: 14px; font-weight: 700;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: opacity 0.15s, transform 0.1s;
+  border: none; border-radius: var(--radius-sm);
+  color: #fff; font-family: 'Inter', sans-serif;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.04em;
+  cursor: pointer; transition: opacity 0.15s, transform 0.1s;
 }
 .process-btn:hover { opacity: 0.9; }
 .process-btn:active { transform: scale(0.98); }
-.process-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-  transform: none;
-}
-
-/* Progress bar */
-.progress-wrap {
-  margin-top: 10px;
-  display: none;
-}
+.process-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+.progress-wrap { margin-top: 10px; display: none; }
 .progress-wrap.visible { display: block; }
-.progress-bar {
-  height: 3px;
-  background: var(--border);
-  border-radius: 2px;
-  overflow: hidden;
-}
+.progress-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
 .progress-fill {
   height: 100%;
   background: linear-gradient(90deg, var(--cyan), var(--purple));
-  border-radius: 2px;
-  transition: width 0.4s ease;
-  width: 0%;
+  border-radius: 2px; transition: width 0.4s ease; width: 0%;
 }
-.progress-label {
-  font-size: 11px; color: var(--muted);
-  margin-top: 5px; text-align: center;
-}
+.progress-label { font-size: 11px; color: var(--muted); margin-top: 5px; text-align: center; }
 
 /* ── RESULT ── */
-.result-section {
-  display: none;
-  flex-direction: column;
-  gap: 12px;
-}
+.result-section { display: none; flex-direction: column; gap: 12px; }
 .result-section.visible { display: flex; }
-
 .result-card {
   background: linear-gradient(135deg, rgba(0,212,255,0.06), rgba(123,47,255,0.06));
   border: 1px solid rgba(0,212,255,0.2);
-  border-radius: var(--radius);
-  padding: 18px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  border-radius: var(--radius); padding: 18px;
+  display: flex; align-items: center; gap: 16px;
 }
-
 .result-icon { font-size: 28px; }
-
 .result-info { flex: 1; }
 .result-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
 .result-sub { font-size: 12px; color: var(--muted); }
-
 .dl-btn {
-  background: var(--cyan);
-  border: none;
-  border-radius: 8px;
-  padding: 10px 18px;
-  color: #000;
-  font-family: 'Inter', sans-serif;
-  font-size: 13px; font-weight: 800;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: opacity 0.15s;
-  flex-shrink: 0;
+  background: var(--cyan); border: none; border-radius: 8px;
+  padding: 10px 18px; color: #000; font-family: 'Inter', sans-serif;
+  font-size: 13px; font-weight: 800; letter-spacing: 0.04em;
+  cursor: pointer; transition: opacity 0.15s; flex-shrink: 0;
 }
 .dl-btn:hover { opacity: 0.85; }
-
-/* Retry indicator */
 .retry-banner {
   display: none;
-  background: rgba(255,217,74,0.08);
-  border: 1px solid rgba(255,217,74,0.2);
-  border-radius: var(--radius-sm);
-  padding: 10px 14px;
-  font-size: 12px; font-weight: 600;
-  color: var(--gold);
-  text-align: center;
+  background: rgba(255,217,74,0.08); border: 1px solid rgba(255,217,74,0.2);
+  border-radius: var(--radius-sm); padding: 10px 14px;
+  font-size: 12px; font-weight: 600; color: var(--gold); text-align: center;
+  margin: 0 16px;
 }
 .retry-banner.visible { display: block; }
-
-/* Divider */
 .divider { height: 1px; background: var(--border); }
+.empty-hint { font-size: 13px; color: var(--muted); text-align: center; padding: 24px 16px; line-height: 1.6; }
 
-/* Empty state */
-.empty-hint {
-  font-size: 13px; color: var(--muted);
-  text-align: center;
-  padding: 24px 16px;
-  line-height: 1.6;
+/* ── TTS CONTROLS ── */
+.tts-body { display: flex; flex-direction: column; gap: 12px; }
+.preview-voice-btn {
+  background: var(--surface); border: 1.5px solid var(--border-bright);
+  border-radius: var(--radius-sm); padding: 9px 16px;
+  color: var(--text); font-family: 'Inter', sans-serif;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all 0.15s; width: 100%;
 }
+.preview-voice-btn:hover { border-color: var(--cyan); color: var(--cyan); }
 
-/* Mobile */
 @media (max-width: 768px) {
-  .app {
-    grid-template-columns: 1fr;
-    grid-template-areas: "header" "main" "sidebar";
-  }
+  .app { grid-template-columns: 1fr; grid-template-areas: "header" "main" "sidebar"; }
   aside { border-left: none; border-top: 1px solid var(--border); max-height: 320px; }
+  .style-card-grid { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
 </head>
@@ -602,37 +430,59 @@ input[type="range"]::-webkit-slider-thumb {
     <div class="video-info">
       <div style="font-size:15px;font-weight:700;margin-bottom:4px;" id="fileName">clip.mp4</div>
       <div class="info-grid">
-        <div class="info-chip">
-          <div class="info-chip-label">Resolution</div>
-          <div class="info-chip-val" id="infoRes">—</div>
-        </div>
-        <div class="info-chip">
-          <div class="info-chip-label">Duration</div>
-          <div class="info-chip-val" id="infoDur">—</div>
-        </div>
-        <div class="info-chip">
-          <div class="info-chip-label">Format</div>
-          <div class="info-chip-val" id="infoFmt">—</div>
-        </div>
-        <div class="info-chip">
-          <div class="info-chip-label">Size</div>
-          <div class="info-chip-val" id="infoSize">—</div>
-        </div>
+        <div class="info-chip"><div class="info-chip-label">Resolution</div><div class="info-chip-val" id="infoRes">—</div></div>
+        <div class="info-chip"><div class="info-chip-label">Duration</div><div class="info-chip-val" id="infoDur">—</div></div>
+        <div class="info-chip"><div class="info-chip-label">Format</div><div class="info-chip-val" id="infoFmt">—</div></div>
+        <div class="info-chip"><div class="info-chip-label">Size</div><div class="info-chip-val" id="infoSize">—</div></div>
       </div>
     </div>
   </div>
 
-  <!-- CANVAS PREVIEW (live text preview) -->
+  <!-- CANVAS PREVIEW -->
   <div class="canvas-section" id="canvasSection">
     <div class="canvas-wrap">
       <canvas id="previewCanvas" width="360" height="640"></canvas>
       <div class="canvas-label">Live Preview</div>
     </div>
-    <div style="flex:1;display:flex;flex-direction:column;gap:8px;justify-content:center;">
+    <div class="canvas-meta">
       <div style="font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase;">Text Preview</div>
-      <div style="font-size:13px;color:var(--text);line-height:1.6;">Hook and CTA text render live here as you type. Final video applies same style via canvas.</div>
+      <div style="font-size:13px;color:var(--text);line-height:1.6;">Adjust settings below — canvas updates live as you type or drag sliders.</div>
       <div class="divider"></div>
-      <div style="font-size:11px;color:var(--muted);">Safe zone: text stays 250px from top, 400px from bottom</div>
+      <button class="ba-btn" id="baToggle" onclick="toggleBeforeAfter()">⬛ Before / After</button>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px;">Safe zone: text stays 250px from top, 400px from bottom</div>
+    </div>
+  </div>
+
+  <!-- TRIM & SPEED -->
+  <div class="section-card collapsed" id="cardTrim">
+    <div class="section-head" onclick="toggleCard('cardTrim')">
+      <span class="section-head-icon">✂️</span>
+      <span class="section-head-title">Trim & Speed</span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>Start</label>
+        <input type="range" id="trimStartSlider" min="0" max="100" value="0" step="0.1">
+        <div class="trim-chips">
+          <span class="trim-chip" id="trimStartVal">0.0s</span>
+          <span style="font-size:11px;color:var(--muted);align-self:center;">→</span>
+          <span class="trim-chip" id="trimEndVal">—</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>End</label>
+        <input type="range" id="trimEndSlider" min="0" max="100" value="100" step="0.1">
+      </div>
+      <div class="field">
+        <label>Speed</label>
+        <div class="toggle-grid" id="speedGrid">
+          <button class="toggle-btn" data-speed="0.5">🐢 0.5×</button>
+          <button class="toggle-btn active" data-speed="1">1×</button>
+          <button class="toggle-btn" data-speed="1.5">1.5×</button>
+          <button class="toggle-btn" data-speed="2">⚡ 2×</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -654,13 +504,13 @@ input[type="range"]::-webkit-slider-thumb {
       </div>
       <div class="field">
         <label>Text Style</label>
-        <div class="toggle-grid" id="styleGrid">
-          <button class="toggle-btn active" data-style="cinema">🎬 Cinema</button>
-          <button class="toggle-btn" data-style="fire">🔥 Flame</button>
-          <button class="toggle-btn" data-style="gold">👑 Gold</button>
-          <button class="toggle-btn" data-style="neon">💜 Neon</button>
-          <button class="toggle-btn" data-style="chrome">⚡ Chrome</button>
-          <button class="toggle-btn" data-style="clean">✨ Clean</button>
+        <div class="style-card-grid" id="styleGrid">
+          <div class="style-card active" data-style="cinema"><canvas width="100" height="40"></canvas><div class="style-card-label">🎬 Cinema</div></div>
+          <div class="style-card" data-style="fire"><canvas width="100" height="40"></canvas><div class="style-card-label">🔥 Flame</div></div>
+          <div class="style-card" data-style="gold"><canvas width="100" height="40"></canvas><div class="style-card-label">👑 Gold</div></div>
+          <div class="style-card" data-style="neon"><canvas width="100" height="40"></canvas><div class="style-card-label">💜 Neon</div></div>
+          <div class="style-card" data-style="chrome"><canvas width="100" height="40"></canvas><div class="style-card-label">⚡ Chrome</div></div>
+          <div class="style-card" data-style="clean"><canvas width="100" height="40"></canvas><div class="style-card-label">✨ Clean</div></div>
         </div>
       </div>
       <div class="field">
@@ -676,6 +526,34 @@ input[type="range"]::-webkit-slider-thumb {
         <div class="slider-row">
           <input type="range" id="fontSizeSlider" min="60" max="160" value="110">
           <span class="slider-val" id="fontSizeVal">110</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEXT ANIMATION -->
+  <div class="section-card" id="cardAnim">
+    <div class="section-head" onclick="toggleCard('cardAnim')">
+      <span class="section-head-icon">🎞️</span>
+      <span class="section-head-title">Text Animation</span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>Effect</label>
+        <div class="toggle-grid" id="animGrid">
+          <button class="toggle-btn active" data-anim="none">None</button>
+          <button class="toggle-btn" data-anim="fadein">Fade In</button>
+          <button class="toggle-btn" data-anim="slideup">Slide Up</button>
+          <button class="toggle-btn" data-anim="typewriter">Typewriter</button>
+          <button class="toggle-btn" data-anim="bounce">Bounce</button>
+        </div>
+      </div>
+      <div class="field" id="animDurField" style="display:none">
+        <label>Intro Duration</label>
+        <div class="slider-row">
+          <input type="range" id="animDurSlider" min="2" max="20" value="6" step="1">
+          <span class="slider-val" id="animDurVal">0.6s</span>
         </div>
       </div>
     </div>
@@ -722,6 +600,44 @@ input[type="range"]::-webkit-slider-thumb {
     </div>
   </div>
 
+  <!-- VOICE NARRATION -->
+  <div class="section-card" id="cardVoice">
+    <div class="section-head" onclick="toggleCard('cardVoice')">
+      <span class="section-head-icon">🎙️</span>
+      <span class="section-head-title">Voice Narration</span>
+      <span class="section-chevron">▼</span>
+    </div>
+    <div class="section-body">
+      <label class="check-row">
+        <input type="checkbox" id="ttsEnabled">
+        <span>Bake voice narration into video</span>
+      </label>
+      <div id="ttsControls" style="display:none" class="tts-body">
+        <div class="field">
+          <label>Accent / Voice</label>
+          <select id="voiceSelect">
+            <option value="com">🇺🇸 US English</option>
+            <option value="co.uk">🇬🇧 UK English</option>
+            <option value="com.au">🇦🇺 Australian</option>
+            <option value="co.in">🇮🇳 Indian English</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Reads the hook text at</label>
+          <div class="slider-row">
+            <input type="range" id="ttsDelaySlider" min="0" max="50" value="10" step="1">
+            <span class="slider-val" id="ttsDelayVal">1.0s</span>
+          </div>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="ttsSlowCheck">
+          <span>Slow / emphatic delivery</span>
+        </label>
+        <button class="preview-voice-btn" onclick="previewTTS()">🔊 Preview Voice</button>
+      </div>
+    </div>
+  </div>
+
   <!-- RESULT -->
   <div class="result-section" id="resultSection">
     <div class="result-card">
@@ -742,7 +658,7 @@ input[type="range"]::-webkit-slider-thumb {
     <div class="sidebar-head-title">🤖 AI Processing Log</div>
   </div>
   <div class="log-wrap" id="logWrap">
-    <div class="empty-hint">Drop a clip to start.<br>The AI loop will run automatically and fix any issues it finds.</div>
+    <div class="empty-hint">Drop a clip to start.<br>The AI loop runs automatically and fixes any issues it finds.</div>
   </div>
   <div class="retry-banner" id="retryBanner"></div>
   <div class="process-wrap">
@@ -755,30 +671,23 @@ input[type="range"]::-webkit-slider-thumb {
 </aside>
 
 </div>
-
 <script>
 // ════════════════════════════════════════
 // STATE
 // ════════════════════════════════════════
 const state = {
-  file: null,
-  videoEl: null,
-  textStyle: 'cinema',
-  textPos: 'bottom',
-  hookText: 'NEW LOOK',
-  subText: 'Book through the link in my bio',
+  file: null, videoEl: null,
+  textStyle: 'cinema', textPos: 'bottom',
+  hookText: 'NEW LOOK', subText: 'Book through the link in my bio',
   fontSize: 110,
-  lightPreset: 'barber',
-  contrast: 1.25,
-  brightness: 0.04,
-  saturation: 1.15,
-  sharpen: true,
-  coolGrade: true,
-  processing: false,
-  retryCount: 0,
-  maxRetries: 4,
-  outputBlob: null,
-  outputName: 'processed_clip.mp4',
+  lightPreset: 'barber', contrast: 1.25, brightness: 0.04, saturation: 1.15,
+  sharpen: true, coolGrade: true,
+  trimStart: 0, trimEnd: null, speed: 1,
+  textAnimation: 'none', animDuration: 0.6,
+  ttsEnabled: false, ttsAccent: 'com', ttsDelay: 1.0, ttsSlow: false,
+  processing: false, retryCount: 0, maxRetries: 4,
+  outputBlob: null, outputName: 'processed_clip.mp4',
+  showBefore: false,
 };
 
 // ════════════════════════════════════════
@@ -789,9 +698,7 @@ function log(msg, type = 'info') {
   const now = new Date();
   const time = `${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
   const wrap = document.getElementById('logWrap');
-  const hint = wrap.querySelector('.empty-hint');
-  if (hint) hint.remove();
-
+  wrap.querySelector('.empty-hint')?.remove();
   const el = document.createElement('div');
   el.className = `log-entry ${type}`;
   el.innerHTML = `<span class="log-time">${time}</span><span class="log-icon">${icons[type]||'•'}</span><span class="log-msg">${msg}</span>`;
@@ -799,30 +706,18 @@ function log(msg, type = 'info') {
   wrap.scrollTop = wrap.scrollHeight;
 }
 
-// ════════════════════════════════════════
-// STATUS
-// ════════════════════════════════════════
 function setStatus(label, mode) {
   document.getElementById('statusText').textContent = label;
-  const dot = document.getElementById('statusDot');
-  dot.className = 'status-dot' + (mode ? ` ${mode}` : '');
+  document.getElementById('statusDot').className = 'status-dot' + (mode ? ` ${mode}` : '');
 }
 
-// ════════════════════════════════════════
-// PROGRESS
-// ════════════════════════════════════════
 function setProgress(pct, label) {
   document.getElementById('progressFill').style.width = pct + '%';
   document.getElementById('progressLabel').textContent = label;
   document.getElementById('progressWrap').classList.add('visible');
 }
 
-// ════════════════════════════════════════
-// CARD TOGGLE
-// ════════════════════════════════════════
-function toggleCard(id) {
-  document.getElementById(id).classList.toggle('collapsed');
-}
+function toggleCard(id) { document.getElementById(id).classList.toggle('collapsed'); }
 
 // ════════════════════════════════════════
 // FILE HANDLING
@@ -836,17 +731,13 @@ dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.
 fileInput.addEventListener('change', e => handleFile(e.target.files[0]));
 
 function handleFile(file) {
-  if (!file || !file.type.startsWith('video/')) {
-    log('That doesn\'t look like a video file. Drop an MP4 or MOV.', 'error');
-    return;
-  }
+  if (!file || !file.type.startsWith('video/')) { log('Not a video file.', 'error'); return; }
   state.file = file;
   state.outputName = file.name.replace(/\.[^/.]+$/, '') + '_enhanced.mp4';
 
   const url = URL.createObjectURL(file);
   const vid = document.getElementById('videoPreview');
-  vid.src = url;
-  vid.load();
+  vid.src = url; vid.load();
 
   document.getElementById('fileName').textContent = file.name;
   document.getElementById('infoSize').textContent = formatBytes(file.size);
@@ -856,76 +747,140 @@ function handleFile(file) {
     document.getElementById('infoRes').textContent = `${vid.videoWidth}x${vid.videoHeight}`;
     document.getElementById('infoDur').textContent = formatDur(vid.duration);
     state.videoEl = vid;
+    state.trimStart = 0;
+    state.trimEnd = vid.duration;
+
+    // Wire trim sliders to actual duration
+    const start = document.getElementById('trimStartSlider');
+    const end = document.getElementById('trimEndSlider');
+    start.min = 0; start.max = vid.duration; start.step = 0.1; start.value = 0;
+    end.min = 0; end.max = vid.duration; end.step = 0.1; end.value = vid.duration;
+    document.getElementById('trimStartVal').textContent = '0.0s';
+    document.getElementById('trimEndVal').textContent = formatDur(vid.duration);
+
     drawPreviewCanvas();
   }, { once: true });
 
-  document.getElementById('previewSection').classList.add('visible');
-  document.getElementById('canvasSection').classList.add('visible');
+  ['previewSection','canvasSection'].forEach(id => document.getElementById(id).classList.add('visible'));
   document.getElementById('processBtn').disabled = false;
   dropZone.style.display = 'none';
-
   log(`Loaded: ${file.name} (${formatBytes(file.size)})`, 'success');
   setStatus('File loaded', 'active');
 }
 
-function formatBytes(b) {
-  if (b < 1024*1024) return (b/1024).toFixed(1)+' KB';
-  return (b/1024/1024).toFixed(1)+' MB';
+function formatBytes(b) { return b < 1048576 ? (b/1024).toFixed(1)+' KB' : (b/1048576).toFixed(1)+' MB'; }
+function formatDur(s) { const m = Math.floor(s/60), sec = Math.floor(s%60); return m > 0 ? `${m}m ${sec}s` : `${sec.toFixed(1)}s`; }
+
+// ════════════════════════════════════════
+// BEFORE / AFTER TOGGLE
+// ════════════════════════════════════════
+function toggleBeforeAfter() {
+  state.showBefore = !state.showBefore;
+  const btn = document.getElementById('baToggle');
+  btn.classList.toggle('active', state.showBefore);
+  btn.textContent = state.showBefore ? '🔆 Showing Original' : '⬛ Before / After';
+  drawPreviewCanvas();
 }
-function formatDur(s) {
-  const m = Math.floor(s/60), sec = Math.floor(s%60);
-  return m > 0 ? `${m}m ${sec}s` : `${sec}s`;
+
+// ════════════════════════════════════════
+// ANIMATION HELPERS
+// ════════════════════════════════════════
+function getAnimProps(elapsed) {
+  if (state.textAnimation === 'none') return { opacity: 1, yOffset: 0, charProgress: 1 };
+  const d = state.animDuration;
+  const p = Math.min(1, elapsed / d);
+
+  switch (state.textAnimation) {
+    case 'fadein':    return { opacity: p, yOffset: 0, charProgress: 1 };
+    case 'slideup':   return { opacity: Math.min(1, p*1.5), yOffset: (1-p) * 80, charProgress: 1 };
+    case 'typewriter':return { opacity: 1, yOffset: 0, charProgress: p };
+    case 'bounce': {
+      const decay = Math.max(0, 1 - elapsed * 0.8);
+      return { opacity: 1, yOffset: Math.sin(elapsed * 8) * 12 * decay, charProgress: 1 };
+    }
+    default: return { opacity: 1, yOffset: 0, charProgress: 1 };
+  }
 }
 
 // ════════════════════════════════════════
 // CANVAS LIVE PREVIEW
 // ════════════════════════════════════════
-function drawPreviewCanvas() {
+function drawPreviewCanvas(elapsed = 0) {
   const canvas = document.getElementById('previewCanvas');
   const ctx = canvas.getContext('2d');
   const W = canvas.width, H = canvas.height;
-
   ctx.clearRect(0,0,W,H);
 
   if (state.videoEl && state.videoEl.readyState >= 2) {
     ctx.drawImage(state.videoEl, 0, 0, W, H);
-    applyCanvasLighting(ctx, W, H);
+    if (!state.showBefore) applyCanvasLighting(ctx, W, H);
   } else {
     const bg = ctx.createLinearGradient(0,0,0,H);
     bg.addColorStop(0,'#0a0a18'); bg.addColorStop(1,'#1a1a2e');
     ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
   }
 
-  const fontSize = Math.round(state.fontSize * (W/540));
-  let y;
-  if (state.textPos === 'top') y = 180;
-  else if (state.textPos === 'center') y = H/2;
-  else y = H - 200;
+  if (state.showBefore) return;
 
-  drawTextStyle(ctx, state.hookText.toUpperCase(), W/2, y, state.textStyle, fontSize);
+  const fs = Math.round(state.fontSize * (W/540));
+  const textY = computeTextY(H, fs);
+  const anim = getAnimProps(elapsed);
+  const displayText = state.textAnimation === 'typewriter'
+    ? state.hookText.toUpperCase().slice(0, Math.ceil(state.hookText.length * anim.charProgress))
+    : state.hookText.toUpperCase();
 
-  if (state.subText) {
-    const subY = y + fontSize * 0.65 + 20;
-    drawSubText(ctx, state.subText, W/2, subY);
+  drawTextStyle(ctx, displayText, W/2, textY + anim.yOffset, state.textStyle, fs, anim.opacity);
+  if (state.subText && anim.opacity > 0.1) {
+    drawSubText(ctx, state.subText, W/2, textY + anim.yOffset + fs * 0.65 + 20, anim.opacity);
   }
+}
+
+function computeTextY(H, fs) {
+  if (state.textPos === 'top') return 250;
+  if (state.textPos === 'center') return H/2;
+  return H - Math.round(fs * 1.2 + 140);
 }
 
 function applyCanvasLighting(ctx, W, H) {
-  if (state.coolGrade) {
-    ctx.fillStyle = 'rgba(0,40,80,0.12)';
+  if (state.contrast > 1.0) {
+    ctx.fillStyle = `rgba(0,0,0,${Math.min((state.contrast-1)*0.4, 0.35)})`;
+    ctx.globalCompositeOperation = 'multiply';
     ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation = 'source-over';
   }
-  if (state.contrast > 1.1) {
-    ctx.fillStyle = `rgba(0,0,0,${(state.contrast-1)*0.15})`;
+  if (state.brightness > 0) {
+    ctx.fillStyle = `rgba(255,255,255,${state.brightness*1.5})`;
+    ctx.globalCompositeOperation = 'screen';
     ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation = 'source-over';
+  } else if (state.brightness < 0) {
+    ctx.fillStyle = `rgba(0,0,0,${Math.abs(state.brightness)*2})`;
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  if (state.coolGrade) {
+    ctx.fillStyle = 'rgba(20,60,100,0.10)';
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  if (state.saturation > 1.05) {
+    ctx.fillStyle = `rgba(255,220,180,${(state.saturation-1)*0.06})`;
+    ctx.globalCompositeOperation = 'soft-light';
+    ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation = 'source-over';
   }
 }
 
-function drawTextStyle(ctx, text, x, y, style, fs) {
+function drawTextStyle(ctx, text, x, y, style, fs, opacity = 1) {
+  if (!text || opacity <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = opacity;
   ctx.font = `900 ${fs}px 'Bebas Neue', Impact, sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 
-  const styles = {
+  const S = {
     cinema: () => {
       for (let i=8;i>=1;i--) { ctx.fillStyle=`rgba(0,60,120,${0.07*(9-i)})`; ctx.fillText(text,x+i,y+i); }
       ctx.strokeStyle='#000'; ctx.lineWidth=fs*0.12; ctx.lineJoin='round'; ctx.strokeText(text,x,y);
@@ -965,28 +920,30 @@ function drawTextStyle(ctx, text, x, y, style, fs) {
     },
   };
 
-  ctx.shadowBlur=0;
-  (styles[style] || styles.cinema)();
-  ctx.shadowBlur=0; ctx.shadowColor='transparent';
+  ctx.shadowBlur = 0;
+  (S[style] || S.cinema)();
+  ctx.restore();
 }
 
-function drawSubText(ctx, text, x, y) {
+function drawSubText(ctx, text, x, y, opacity = 1) {
+  ctx.save();
+  ctx.globalAlpha = opacity;
   const fs = 18;
   ctx.font = `600 ${fs}px 'Inter', sans-serif`;
-  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const m = ctx.measureText(text);
-  const pw=m.width+24, ph=32;
-  ctx.fillStyle='rgba(0,0,0,0.55)';
-  roundRect(ctx,x-pw/2,y-ph/2,pw,ph,14); ctx.fill();
-  ctx.strokeStyle='rgba(0,212,255,0.25)'; ctx.lineWidth=1;
-  roundRect(ctx,x-pw/2,y-ph/2,pw,ph,14); ctx.stroke();
-  ctx.fillStyle='rgba(232,232,244,0.92)';
-  ctx.shadowColor='rgba(0,0,0,.7)'; ctx.shadowBlur=5;
-  ctx.fillText(text,x,y);
-  ctx.shadowBlur=0;
+  const pw = m.width + 24, ph = 32;
+  ctx.fillStyle = 'rgba(0,0,0,0.55)';
+  roundRect(ctx, x-pw/2, y-ph/2, pw, ph, 14); ctx.fill();
+  ctx.strokeStyle = 'rgba(0,212,255,0.25)'; ctx.lineWidth = 1;
+  roundRect(ctx, x-pw/2, y-ph/2, pw, ph, 14); ctx.stroke();
+  ctx.fillStyle = 'rgba(232,232,244,0.92)';
+  ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = 5;
+  ctx.fillText(text, x, y);
+  ctx.restore();
 }
 
-function roundRect(ctx,x,y,w,h,r) {
+function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
   ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
@@ -996,15 +953,29 @@ function roundRect(ctx,x,y,w,h,r) {
 }
 
 // ════════════════════════════════════════
+// STYLE THUMBNAILS
+// ════════════════════════════════════════
+function generateStyleThumbnails() {
+  document.querySelectorAll('#styleGrid .style-card').forEach(card => {
+    const style = card.dataset.style;
+    const c = card.querySelector('canvas');
+    const ctx = c.getContext('2d');
+    const W = c.width, H = c.height;
+    ctx.fillStyle = '#0a0a18'; ctx.fillRect(0,0,W,H);
+    drawTextStyle(ctx, 'FRESH', W/2, H/2, style, 22, 1);
+  });
+}
+
+// ════════════════════════════════════════
 // CONTROL WIRING
 // ════════════════════════════════════════
-document.getElementById('hookText').addEventListener('input', e => { state.hookText = e.target.value||' '; drawPreviewCanvas(); });
+document.getElementById('hookText').addEventListener('input', e => { state.hookText = e.target.value||' '; drawPreviewCanvas(); generateStyleThumbnails(); });
 document.getElementById('subText').addEventListener('input', e => { state.subText = e.target.value; drawPreviewCanvas(); });
 
 document.getElementById('styleGrid').addEventListener('click', e => {
-  const b = e.target.closest('[data-style]'); if (!b) return;
-  document.querySelectorAll('#styleGrid .toggle-btn').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active'); state.textStyle = b.dataset.style; drawPreviewCanvas();
+  const card = e.target.closest('[data-style]'); if (!card) return;
+  document.querySelectorAll('#styleGrid .style-card').forEach(c => c.classList.remove('active'));
+  card.classList.add('active'); state.textStyle = card.dataset.style; drawPreviewCanvas();
 });
 
 document.getElementById('posGrid').addEventListener('click', e => {
@@ -1019,6 +990,41 @@ document.getElementById('fontSizeSlider').addEventListener('input', e => {
   drawPreviewCanvas();
 });
 
+// Trim & speed
+document.getElementById('trimStartSlider').addEventListener('input', e => {
+  state.trimStart = parseFloat(e.target.value);
+  const endSlider = document.getElementById('trimEndSlider');
+  if (state.trimStart >= state.trimEnd) { state.trimStart = state.trimEnd - 0.1; e.target.value = state.trimStart; }
+  document.getElementById('trimStartVal').textContent = state.trimStart.toFixed(1)+'s';
+  if (state.videoEl) state.videoEl.currentTime = state.trimStart;
+  drawPreviewCanvas();
+});
+document.getElementById('trimEndSlider').addEventListener('input', e => {
+  state.trimEnd = parseFloat(e.target.value);
+  if (state.trimEnd <= state.trimStart) { state.trimEnd = state.trimStart + 0.1; e.target.value = state.trimEnd; }
+  document.getElementById('trimEndVal').textContent = state.trimEnd.toFixed(1)+'s';
+  drawPreviewCanvas();
+});
+document.getElementById('speedGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-speed]'); if (!b) return;
+  document.querySelectorAll('#speedGrid .toggle-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); state.speed = parseFloat(b.dataset.speed);
+});
+
+// Animation
+document.getElementById('animGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-anim]'); if (!b) return;
+  document.querySelectorAll('#animGrid .toggle-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); state.textAnimation = b.dataset.anim;
+  document.getElementById('animDurField').style.display = state.textAnimation === 'none' ? 'none' : 'flex';
+  drawPreviewCanvas();
+});
+document.getElementById('animDurSlider').addEventListener('input', e => {
+  state.animDuration = parseInt(e.target.value) / 10;
+  document.getElementById('animDurVal').textContent = state.animDuration.toFixed(1)+'s';
+});
+
+// Lighting
 document.getElementById('contrastSlider').addEventListener('input', e => {
   state.contrast = parseInt(e.target.value)/100;
   document.getElementById('contrastVal').textContent = state.contrast.toFixed(2);
@@ -1034,41 +1040,58 @@ document.getElementById('satSlider').addEventListener('input', e => {
   document.getElementById('satVal').textContent = state.saturation.toFixed(2);
   drawPreviewCanvas();
 });
-document.getElementById('sharpenCheck').addEventListener('change', e => { state.sharpen=e.target.checked; });
-document.getElementById('coolCheck').addEventListener('change', e => { state.coolGrade=e.target.checked; drawPreviewCanvas(); });
+document.getElementById('sharpenCheck').addEventListener('change', e => { state.sharpen = e.target.checked; });
+document.getElementById('coolCheck').addEventListener('change', e => { state.coolGrade = e.target.checked; drawPreviewCanvas(); });
 
 document.getElementById('lightGrid').addEventListener('click', e => {
   const b = e.target.closest('[data-light]'); if (!b) return;
   document.querySelectorAll('#lightGrid .toggle-btn').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-  state.lightPreset = b.dataset.light;
-  applyLightPreset(b.dataset.light);
-  drawPreviewCanvas();
+  b.classList.add('active'); state.lightPreset = b.dataset.light;
+  applyLightPreset(b.dataset.light); drawPreviewCanvas();
 });
-
-function applyLightPreset(preset) {
+function applyLightPreset(p) {
   const presets = {
-    barber:  { contrast:1.25, brightness:0.04, saturation:1.15, sharpen:true, coolGrade:true },
-    bright:  { contrast:1.35, brightness:0.08, saturation:1.2,  sharpen:true, coolGrade:true },
-    moody:   { contrast:1.4,  brightness:-0.04,saturation:0.9,  sharpen:true, coolGrade:false },
-    natural: { contrast:1.1,  brightness:0.02, saturation:1.05, sharpen:false,coolGrade:false },
-    none:    { contrast:1.0,  brightness:0.0,  saturation:1.0,  sharpen:false,coolGrade:false },
+    barber:  { contrast:1.25, brightness:0.04, saturation:1.15, sharpen:true,  coolGrade:true  },
+    bright:  { contrast:1.35, brightness:0.08, saturation:1.2,  sharpen:true,  coolGrade:true  },
+    moody:   { contrast:1.4,  brightness:-0.04,saturation:0.9,  sharpen:true,  coolGrade:false },
+    natural: { contrast:1.1,  brightness:0.02, saturation:1.05, sharpen:false, coolGrade:false },
+    none:    { contrast:1.0,  brightness:0.0,  saturation:1.0,  sharpen:false, coolGrade:false },
   };
-  const p = presets[preset]; if (!p) return;
-  Object.assign(state, p);
-  document.getElementById('contrastSlider').value = Math.round(p.contrast*100);
-  document.getElementById('contrastVal').textContent = p.contrast.toFixed(2);
-  document.getElementById('brightnessSlider').value = Math.round(p.brightness*100);
-  document.getElementById('brightnessVal').textContent = (p.brightness>=0?'+':'')+p.brightness.toFixed(2);
-  document.getElementById('satSlider').value = Math.round(p.saturation*100);
-  document.getElementById('satVal').textContent = p.saturation.toFixed(2);
-  document.getElementById('sharpenCheck').checked = p.sharpen;
-  document.getElementById('coolCheck').checked = p.coolGrade;
+  const v = presets[p]; if (!v) return;
+  Object.assign(state, v);
+  document.getElementById('contrastSlider').value   = Math.round(v.contrast*100);
+  document.getElementById('contrastVal').textContent = v.contrast.toFixed(2);
+  document.getElementById('brightnessSlider').value = Math.round(v.brightness*100);
+  document.getElementById('brightnessVal').textContent = (v.brightness>=0?'+':'')+v.brightness.toFixed(2);
+  document.getElementById('satSlider').value        = Math.round(v.saturation*100);
+  document.getElementById('satVal').textContent     = v.saturation.toFixed(2);
+  document.getElementById('sharpenCheck').checked   = v.sharpen;
+  document.getElementById('coolCheck').checked      = v.coolGrade;
+}
+
+// TTS controls
+document.getElementById('ttsEnabled').addEventListener('change', e => {
+  state.ttsEnabled = e.target.checked;
+  document.getElementById('ttsControls').style.display = e.target.checked ? 'flex' : 'none';
+});
+document.getElementById('voiceSelect').addEventListener('change', e => { state.ttsAccent = e.target.value; });
+document.getElementById('ttsDelaySlider').addEventListener('input', e => {
+  state.ttsDelay = parseInt(e.target.value)/10;
+  document.getElementById('ttsDelayVal').textContent = state.ttsDelay.toFixed(1)+'s';
+});
+document.getElementById('ttsSlowCheck').addEventListener('change', e => { state.ttsSlow = e.target.checked; });
+
+function previewTTS() {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utt = new SpeechSynthesisUtterance(state.hookText);
+    utt.rate = state.ttsSlow ? 0.6 : 1.0;
+    window.speechSynthesis.speak(utt);
+  }
 }
 
 // ════════════════════════════════════════
-// AI SELF-CORRECTION LOOP
-// Proxied through backend to keep API key server-side and avoid CORS.
+// AI PROXY
 // ════════════════════════════════════════
 async function callAI(prompt, context = '') {
   const response = await fetch('/api/ai/validate-filters', {
@@ -1080,61 +1103,15 @@ async function callAI(prompt, context = '') {
   return await response.json();
 }
 
-// Build the base ffmpeg filter chain from current state
 function buildFilterChain() {
-  const contrast = state.contrast;
-  const brightness = state.brightness;
-  const saturation = state.saturation;
-
-  let filters = [];
-
-  filters.push(`eq=contrast=${contrast}:brightness=${brightness}:saturation=${saturation}:gamma=0.94`);
-
-  if (state.coolGrade) {
-    filters.push(`curves=r='0/0 0.12/0.18 0.5/0.52 0.85/0.88 1/1':g='0/0 0.12/0.17 0.5/0.53 0.85/0.89 1/1':b='0/0 0.12/0.2 0.5/0.56 0.85/0.92 1/1'`);
-  }
-
-  if (state.sharpen) {
-    filters.push(`unsharp=5:5:0.8:3:3:0.0`);
-  }
-
-  let textY;
-  const fs = state.fontSize;
-  if (state.textPos === 'top') textY = '300';
-  else if (state.textPos === 'center') textY = `(h/2)-${Math.round(fs/2)}`;
-  else textY = `h-${Math.round(fs * 1.2 + 160)}`;
-
-  const hook = state.hookText.toUpperCase().replace(/'/g, "\\'").replace(/:/g, "\\:");
-  const sub = state.subText.replace(/'/g, "\\'").replace(/:/g, "\\:");
-
-  const styleColors = {
-    cinema:  { fill: 'white',   border: 'black', shadow: 'black', glow: '0x00AAFF' },
-    fire:    { fill: '0xFFD940',border: '0x7A1500', shadow: '0xAA2200', glow: '0xFF4400' },
-    gold:    { fill: '0xFFD940',border: '0x3D1F00', shadow: '0x7A4000', glow: '0xFFD940' },
-    neon:    { fill: 'white',   border: '0xCC00CC', shadow: '0xFF00FF', glow: '0xFF00FF' },
-    chrome:  { fill: 'white',   border: 'black',   shadow: '0x444444', glow: '0xCCCCCC' },
-    clean:   { fill: 'white',   border: 'black',   shadow: 'black',    glow: 'black' },
-  };
-  const col = styleColors[state.textStyle] || styleColors.cinema;
-
-  filters.push(
-    `drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${hook}':fontsize=${fs}:fontcolor=${col.fill}:x=(w-text_w)/2:y=${textY}:borderw=${Math.round(fs*0.1)}:bordercolor=${col.border}@0.95:shadowx=6:shadowy=6:shadowcolor=${col.shadow}@0.8`
-  );
-
-  filters.push(
-    `drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${hook}':fontsize=${fs}:fontcolor=${col.glow}@0.35:x=(w-text_w)/2+3:y=${textY}-3:borderw=${Math.round(fs*0.03)}:bordercolor=${col.glow}@0.3`
-  );
-
-  const subY = `${textY}+${Math.round(fs * 0.75 + 20)}`;
-  filters.push(
-    `drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${sub}':fontsize=34:fontcolor=white@0.92:x=(w-text_w)/2:y=${subY}:borderw=4:bordercolor=black@0.85:shadowx=2:shadowy=2:shadowcolor=black@0.7`
-  );
-
+  let filters = [`eq=contrast=${state.contrast}:brightness=${state.brightness}:saturation=${state.saturation}:gamma=0.94`];
+  if (state.coolGrade) filters.push(`curves=r='0/0 0.12/0.18 0.5/0.52 0.85/0.88 1/1':g='0/0 0.12/0.17 0.5/0.53 0.85/0.89 1/1':b='0/0 0.12/0.2 0.5/0.56 0.85/0.92 1/1'`);
+  if (state.sharpen) filters.push(`unsharp=5:5:0.8:3:3:0.0`);
   return filters.join(',');
 }
 
 // ════════════════════════════════════════
-// PROCESS VIDEO WITH AI LOOP
+// PROCESS VIDEO
 // ════════════════════════════════════════
 document.getElementById('processBtn').addEventListener('click', processVideo);
 
@@ -1143,72 +1120,50 @@ async function processVideo() {
   state.processing = true;
   state.retryCount = 0;
   state.outputBlob = null;
-
   document.getElementById('processBtn').disabled = true;
   document.getElementById('resultSection').classList.remove('visible');
   document.getElementById('retryBanner').classList.remove('visible');
   setStatus('Processing', 'processing');
-  setProgress(5, 'Starting AI analysis...');
-
-  log('Starting video processing pipeline', 'info');
-  log('Building initial filter chain from your settings', 'info');
+  setProgress(5, 'Starting...');
+  log('Building filter chain from current settings', 'info');
 
   let filterChain = buildFilterChain();
-  let success = false;
-  let lastError = null;
+  let success = false, lastError = null;
 
   while (state.retryCount <= state.maxRetries && !success) {
     try {
       if (state.retryCount === 0) {
-        log('Asking AI to validate filter chain before processing...', 'ai');
-        setProgress(15, 'AI validating filters...');
-
+        log('AI validating filter chain...', 'ai');
+        setProgress(15, 'AI validating...');
         try {
-          const aiResult = await callAI(
-            `Validate and optimize this ffmpeg -vf filter chain for a 1080x1920 barbershop video. Return the corrected version:\n\n${filterChain}`,
-            `Settings: contrast=${state.contrast}, brightness=${state.brightness}, saturation=${state.saturation}, style=${state.textStyle}, position=${state.textPos}, fontSize=${state.fontSize}`
+          const ai = await callAI(
+            `Validate for 1080x1920 barbershop video:\n\n${filterChain}`,
+            `contrast=${state.contrast}, brightness=${state.brightness}, saturation=${state.saturation}`
           );
-
-          if (aiResult.issues_found?.length > 0) {
-            aiResult.issues_found.forEach(issue => log(`Issue found: ${issue}`, 'warn'));
-          }
-          if (aiResult.fixes_applied?.length > 0) {
-            aiResult.fixes_applied.forEach(fix => log(`Fix applied: ${fix}`, 'ai'));
-            filterChain = aiResult.filters;
+          if (ai.fixes_applied?.length) {
+            ai.fixes_applied.forEach(f => log(`AI fix: ${f}`, 'ai'));
+            filterChain = ai.filters;
           } else {
-            log(`Filter chain validated (confidence: ${aiResult.confidence}%)`, 'ai');
+            log(`Filter chain OK (confidence: ${ai.confidence}%)`, 'ai');
           }
-        } catch (aiErr) {
-          log('AI validation skipped (will use built-in filter chain)', 'warn');
-        }
-
+        } catch { log('AI validation skipped — using built-in chain', 'warn'); }
       } else {
-        log(`Retry ${state.retryCount}/${state.maxRetries} — asking AI to diagnose error...`, 'ai');
+        log(`Retry ${state.retryCount}/${state.maxRetries} — asking AI to fix error...`, 'ai');
         document.getElementById('retryBanner').textContent = `Auto-fixing... attempt ${state.retryCount} of ${state.maxRetries}`;
         document.getElementById('retryBanner').classList.add('visible');
-        setProgress(20 + state.retryCount * 10, `AI fixing error (attempt ${state.retryCount})...`);
-
         try {
-          const aiResult = await callAI(
-            `This ffmpeg filter chain failed with error: "${lastError}"\n\nFailed filter chain:\n${filterChain}\n\nFix it and return a working version for ffmpeg 4.x+ on Ubuntu.`,
-            `Video: 1080x1920, hook text: "${state.hookText}", style: ${state.textStyle}`
-          );
-
-          filterChain = aiResult.filters;
-          if (aiResult.fixes_applied?.length > 0) {
-            aiResult.fixes_applied.forEach(fix => log(`AI fix: ${fix}`, 'ai'));
-          }
-          log(`AI generated new filter chain (confidence: ${aiResult.confidence}%)`, 'ai');
-        } catch (aiErr) {
-          log('AI unreachable, applying manual fallback fix...', 'warn');
-          filterChain = applyManualFallback(filterChain, lastError, state.retryCount);
-        }
+          const ai = await callAI(`Fix this error: "${lastError}"\n\nChain:\n${filterChain}`);
+          filterChain = ai.filters;
+          log(`AI rebuilt chain (confidence: ${ai.confidence}%)`, 'ai');
+        } catch { log('AI unreachable — using manual fallback', 'warn'); filterChain = manualFallback(filterChain, lastError); }
       }
 
-      setProgress(40, 'Processing video frames...');
-      log('Rendering video with enhanced settings...', 'info');
+      setProgress(35, 'Preparing TTS audio...');
+      const ttsAudioUrl = state.ttsEnabled ? await fetchTTSAudio() : null;
 
-      const result = await processVideoInBrowser(filterChain);
+      setProgress(45, 'Rendering frames...');
+      log('Rendering video...', 'info');
+      const result = await processVideoInBrowser(ttsAudioUrl);
       state.outputBlob = result;
       success = true;
 
@@ -1216,9 +1171,15 @@ async function processVideo() {
       log('Video processed successfully!', 'success');
       setStatus('Done', 'active');
 
-      document.getElementById('resultTitle').textContent = `${state.outputName}`;
+      const trimLabel = state.trimStart > 0 || (state.trimEnd && state.trimEnd < (state.videoEl?.duration||99))
+        ? ` · trimmed ${state.trimStart.toFixed(1)}s–${state.trimEnd?.toFixed(1)}s` : '';
+      const speedLabel = state.speed !== 1 ? ` · ${state.speed}x speed` : '';
+      const animLabel = state.textAnimation !== 'none' ? ` · ${state.textAnimation} anim` : '';
+      const voiceLabel = state.ttsEnabled && ttsAudioUrl ? ' · voice baked in' : '';
+
+      document.getElementById('resultTitle').textContent = state.outputName;
       document.getElementById('resultSub').textContent =
-        `Enhanced · ${state.lightPreset} lighting · ${state.textStyle} text · TikTok/Reels ready`;
+        `Enhanced · ${state.lightPreset} lighting · ${state.textStyle} text${animLabel}${trimLabel}${speedLabel}${voiceLabel}`;
       document.getElementById('resultSection').classList.add('visible');
       document.getElementById('retryBanner').classList.remove('visible');
 
@@ -1227,23 +1188,20 @@ async function processVideo() {
         const a = document.createElement('a');
         a.href = url; a.download = state.outputName; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 3000);
-        log('Downloaded to your device', 'success');
+        log('Downloaded!', 'success');
       };
 
     } catch (err) {
       lastError = err.message || String(err);
-      log(`Error on attempt ${state.retryCount}: ${lastError}`, 'error');
+      log(`Attempt ${state.retryCount} failed: ${lastError}`, 'error');
       state.retryCount++;
-
       if (state.retryCount > state.maxRetries) {
-        log('Max retries reached. Please try again with different settings.', 'error');
+        log('Max retries reached.', 'error');
         setStatus('Failed', 'error');
-        setProgress(0, 'Failed');
-        document.getElementById('retryBanner').textContent = `Could not process after ${state.maxRetries} attempts. Check your clip format.`;
+        document.getElementById('retryBanner').textContent = `Failed after ${state.maxRetries} attempts. Try a different format.`;
         document.getElementById('retryBanner').classList.add('visible');
         break;
       }
-
       await new Promise(r => setTimeout(r, 800));
     }
   }
@@ -1253,60 +1211,104 @@ async function processVideo() {
 }
 
 // ════════════════════════════════════════
-// BROWSER-SIDE VIDEO PROCESSING
+// TTS AUDIO FETCH
 // ════════════════════════════════════════
-async function processVideoInBrowser(filterChain) {
-  return new Promise((resolve, reject) => {
-    const video = state.videoEl;
-    if (!video) { reject(new Error('No video loaded')); return; }
+async function fetchTTSAudio() {
+  try {
+    log(`Generating voice narration (${state.ttsAccent})...`, 'ai');
+    const res = await fetch('/api/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: state.hookText, lang: 'en', tld: state.ttsAccent, slow: state.ttsSlow })
+    });
+    if (!res.ok) throw new Error(`TTS API ${res.status}`);
+    const data = await res.json();
+    log('Voice audio ready — will bake into output', 'success');
+    return data.url;
+  } catch (e) {
+    log(`TTS failed: ${e.message}`, 'warn');
+    return null;
+  }
+}
 
+// ════════════════════════════════════════
+// BROWSER VIDEO PROCESSING
+// ════════════════════════════════════════
+async function processVideoInBrowser(ttsAudioUrl) {
+  return new Promise(async (resolve, reject) => {
+    const video = state.videoEl;
+    if (!video) { reject(new Error('No video')); return; }
+
+    const W = video.videoWidth || 1080;
+    const H = video.videoHeight || 1920;
     const offCanvas = document.createElement('canvas');
-    offCanvas.width = video.videoWidth || 1080;
-    offCanvas.height = video.videoHeight || 1920;
+    offCanvas.width = W; offCanvas.height = H;
     const ctx = offCanvas.getContext('2d');
 
-    if (typeof MediaRecorder === 'undefined') {
-      reject(new Error('MediaRecorder not supported in this browser'));
-      return;
-    }
+    if (typeof MediaRecorder === 'undefined') { reject(new Error('MediaRecorder not supported')); return; }
 
     const mimeType = MediaRecorder.isTypeSupported('video/mp4;codecs=h264')
       ? 'video/mp4;codecs=h264'
       : MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-        ? 'video/webm;codecs=vp9'
-        : 'video/webm';
+        ? 'video/webm;codecs=vp9' : 'video/webm';
 
     log(`Encoding as ${mimeType.split(';')[0]}`, 'info');
 
     const stream = offCanvas.captureStream(30);
 
+    // Original video audio
     if (video.captureStream) {
-      const videoStream = video.captureStream();
-      const audioTracks = videoStream.getAudioTracks();
-      audioTracks.forEach(t => stream.addTrack(t));
+      video.captureStream().getAudioTracks().forEach(t => stream.addTrack(t));
     }
 
-    const recorder = new MediaRecorder(stream, {
-      mimeType,
-      videoBitsPerSecond: 8_000_000
-    });
+    // TTS audio baked in
+    let ttsAudio = null, ttsPlayed = false;
+    if (ttsAudioUrl) {
+      try {
+        ttsAudio = new Audio(ttsAudioUrl);
+        ttsAudio.crossOrigin = 'anonymous';
+        await new Promise((res, rej) => {
+          ttsAudio.oncanplaythrough = res;
+          ttsAudio.onerror = rej;
+          ttsAudio.load();
+          setTimeout(rej, 5000);
+        });
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const src = audioCtx.createMediaElementSource(ttsAudio);
+        const dest = audioCtx.createMediaStreamDestination();
+        src.connect(dest);
+        src.connect(audioCtx.destination);
+        dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+        log('TTS audio connected to recording stream', 'ai');
+      } catch(e) { log(`TTS audio setup failed: ${e.message}`, 'warn'); ttsAudio = null; }
+    }
 
+    const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 8_000_000 });
     const chunks = [];
     recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-    recorder.onerror = e => reject(new Error(`MediaRecorder error: ${e.error}`));
+    recorder.onerror = e => reject(new Error(`Recorder error: ${e.error}`));
 
-    video.currentTime = 0;
-    video.muted = true;
-    video.playbackRate = 1;
+    const trimStart = state.trimStart || 0;
+    const trimEnd   = state.trimEnd   || video.duration;
+    const clipDur   = trimEnd - trimStart;
 
-    const W = offCanvas.width, H = offCanvas.height;
-    const duration = video.duration;
-    let frameCount = 0;
-    let lastTime = -1;
-    let rafId;
+    video.currentTime = trimStart;
+    video.muted = !ttsAudio; // unmute original audio when no TTS
+    video.playbackRate = state.speed;
+
+    let lastTime = -1, frameCount = 0, rafId;
 
     function renderFrame() {
-      if (video.paused || video.ended) {
+      const elapsed = video.currentTime - trimStart;
+
+      // TTS trigger
+      if (ttsAudio && !ttsPlayed && elapsed >= state.ttsDelay) {
+        ttsPlayed = true;
+        ttsAudio.play().catch(() => {});
+      }
+
+      // Stop at trim end
+      if (video.currentTime >= trimEnd || video.paused || video.ended) {
         recorder.stop();
         video.pause();
         cancelAnimationFrame(rafId);
@@ -1315,34 +1317,29 @@ async function processVideoInBrowser(filterChain) {
 
       if (video.currentTime !== lastTime) {
         lastTime = video.currentTime;
-        const progress = video.currentTime / duration;
-        setProgress(40 + Math.round(progress * 55), `Rendering frame ${frameCount++}...`);
+        setProgress(45 + Math.round((elapsed/clipDur)*50), `Frame ${frameCount++} · ${elapsed.toFixed(1)}s`);
 
         ctx.drawImage(video, 0, 0, W, H);
-        applyCanvasLightingFull(ctx, W, H);
+        applyCanvasLighting(ctx, W, H);
 
-        const fs = Math.round(state.fontSize * (W / 540));
-        let textY;
-        if (state.textPos === 'top') textY = 300;
-        else if (state.textPos === 'center') textY = Math.round(H/2);
-        else textY = H - Math.round(fs * 1.2 + 140);
+        const fs = Math.round(state.fontSize * (W/540));
+        const textY = computeTextY(H, fs);
+        const anim = getAnimProps(elapsed);
+        const displayText = state.textAnimation === 'typewriter'
+          ? state.hookText.toUpperCase().slice(0, Math.ceil(state.hookText.length * anim.charProgress))
+          : state.hookText.toUpperCase();
 
-        drawTextStyle(ctx, state.hookText.toUpperCase(), W/2, textY, state.textStyle, fs);
-        if (state.subText) {
-          drawSubText(ctx, state.subText, W/2, textY + Math.round(fs * 0.75 + 22));
+        drawTextStyle(ctx, displayText, W/2, textY + anim.yOffset, state.textStyle, fs, anim.opacity);
+        if (state.subText && anim.opacity > 0.1) {
+          drawSubText(ctx, state.subText, W/2, textY + anim.yOffset + fs*0.75 + 22, anim.opacity);
         }
       }
-
       rafId = requestAnimationFrame(renderFrame);
     }
 
     const timeout = setTimeout(() => {
-      if (recorder.state === 'recording') {
-        recorder.stop();
-        cancelAnimationFrame(rafId);
-        log('Processing timed out — saving what we have', 'warn');
-      }
-    }, (duration + 5) * 1000);
+      if (recorder.state === 'recording') { recorder.stop(); cancelAnimationFrame(rafId); log('Timeout — saving progress', 'warn'); }
+    }, (clipDur / state.speed + 10) * 1000);
 
     recorder.onstop = () => {
       clearTimeout(timeout);
@@ -1352,61 +1349,14 @@ async function processVideoInBrowser(filterChain) {
     };
 
     recorder.start(100);
-    video.play().then(() => {
-      rafId = requestAnimationFrame(renderFrame);
-    }).catch(err => {
-      reject(new Error(`Could not play video: ${err.message}`));
-    });
+    video.play().then(() => { rafId = requestAnimationFrame(renderFrame); })
+      .catch(err => reject(new Error(`Playback failed: ${err.message}`)));
   });
 }
 
-function applyCanvasLightingFull(ctx, W, H) {
-  if (state.contrast > 1.0) {
-    const strength = (state.contrast - 1.0) * 0.4;
-    ctx.fillStyle = `rgba(0,0,0,${Math.min(strength, 0.35)})`;
-    ctx.globalCompositeOperation = 'multiply';
-    ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'source-over';
-  }
-
-  if (state.brightness > 0) {
-    ctx.fillStyle = `rgba(255,255,255,${state.brightness * 1.5})`;
-    ctx.globalCompositeOperation = 'screen';
-    ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'source-over';
-  } else if (state.brightness < 0) {
-    ctx.fillStyle = `rgba(0,0,0,${Math.abs(state.brightness) * 2})`;
-    ctx.globalCompositeOperation = 'multiply';
-    ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'source-over';
-  }
-
-  if (state.coolGrade) {
-    ctx.fillStyle = 'rgba(20,60,100,0.10)';
-    ctx.globalCompositeOperation = 'screen';
-    ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'source-over';
-  }
-
-  if (state.saturation > 1.05) {
-    ctx.fillStyle = `rgba(255,220,180,${(state.saturation-1)*0.06})`;
-    ctx.globalCompositeOperation = 'soft-light';
-    ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'source-over';
-  }
-}
-
-function applyManualFallback(chain, error, attempt) {
-  log(`Applying manual fix #${attempt}`, 'warn');
-  if (error.includes('colorlevels') || error.includes('Invalid option')) {
-    return chain.replace(/colorlevels=[^,]*/g, '').replace(/,,/g, ',');
-  }
-  if (error.includes('drawtext') || error.includes('fontfile')) {
-    return chain.replace(/,?drawtext=[^,]*(,(?!drawtext)|$)/g, '').replace(/,+$/, '');
-  }
-  if (error.includes('curves')) {
-    return chain.replace(/curves=[^,]*/g, 'eq=contrast=1.2:brightness=0.03:saturation=1.1');
-  }
+function manualFallback(chain, error) {
+  if (error?.includes('curves')) return chain.replace(/curves=[^,]*/g, 'eq=contrast=1.2:brightness=0.03:saturation=1.1');
+  if (error?.includes('colorlevels')) return chain.replace(/colorlevels=[^,]*/g, '').replace(/,,/g,',');
   return `eq=contrast=1.2:brightness=0.03:saturation=1.1`;
 }
 
@@ -1415,6 +1365,8 @@ function applyManualFallback(chain, error, attempt) {
 // ════════════════════════════════════════
 setStatus('Ready', '');
 drawPreviewCanvas();
+// Thumbnails render after fonts load
+document.fonts.ready.then(generateStyleThumbnails);
 </script>
 </body>
 </html>

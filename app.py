@@ -86,6 +86,33 @@ def barbershop():
     return render_template("barbershop.html")
 
 
+@app.route("/api/tts", methods=["POST"])
+def tts():
+    """Generate TTS audio via gTTS and return a URL to the file."""
+    import io
+    data = request.get_json() or {}
+    text = data.get("text", "").strip()
+    if not text:
+        return jsonify({"error": "No text provided"}), 400
+
+    lang = data.get("lang", "en")
+    tld = data.get("tld", "com")
+    slow = bool(data.get("slow", False))
+
+    try:
+        from gtts import gTTS
+        tts_obj = gTTS(text=text, lang=lang, tld=tld, slow=slow)
+        buf = io.BytesIO()
+        tts_obj.write_to_fp(buf)
+        buf.seek(0)
+        filename = unique_filename("mp3")
+        path = PROCESSED_FOLDER / filename
+        path.write_bytes(buf.read())
+        return jsonify({"url": f"/static/processed/{filename}"})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
 @app.route("/api/ai/validate-filters", methods=["POST"])
 def ai_validate_filters():
     """Proxy Anthropic API call server-side so the key never touches the browser."""
